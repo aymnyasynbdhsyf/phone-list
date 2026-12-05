@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختار الجوال - رشّح لك أنسب جوال على ميزانيتك</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+    background: #F1F3F9; color: #212121; line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #1A237E, #3D5AFE);
+    color: #fff; padding: 42px 20px 28px;
+    border-radius: 0 0 28px 28px;
+  }
+  header h1 { font-size: 30px; margin-bottom: 6px; }
+  header .sub { color: #D6DCFF; font-size: 14px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hchip {
+    background: rgba(255,255,255,.2); color: #fff; font-size: 12px;
+    font-weight: bold; padding: 6px 12px; border-radius: 16px;
+  }
+  .status { color: #D6DCFF; font-size: 12px; margin-top: 12px; }
+  main { padding: 4px 14px 24px; }
+  .card {
+    background: #fff; border: 1px solid #E3E7EF; border-radius: 18px;
+    padding: 16px 16px 14px; margin-top: 14px;
+    box-shadow: 0 1px 3px rgba(26,35,126,.06);
+  }
+  .card h2 { color: #1A237E; font-size: 18px; margin-bottom: 8px; }
+  .hint { color: #78909C; font-size: 12px; margin-bottom: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input[type=number], input[type=text], select {
+    font-family: inherit; font-size: 18px; padding: 10px 12px;
+    border: 1px solid #D5DAE5; border-radius: 12px; background: #fff;
+    flex: 1; min-width: 120px;
+  }
+  select { flex: 0 0 auto; font-size: 15px; }
+  .rate-input { font-size: 15px; }
+  .rate-status { color: #00796B; font-size: 12px; font-weight: bold; margin: 6px 0; }
+  .chipgrid { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip {
+    cursor: pointer; user-select: none; font-size: 14px; padding: 8px 14px;
+    border-radius: 20px; border: 1px solid #D5DAE5; background: #EEF1F7;
+    color: #37474F; transition: all .15s;
+  }
+  .chip.on-green { background: #2E7D32; border-color: #2E7D32; color: #fff; }
+  .chip.on-red { background: #C62828; border-color: #C62828; color: #fff; }
+  .chip.on-purple { background: #6A1B9A; border-color: #6A1B9A; color: #fff; }
+  .chip.on-blue { background: #3D5AFE; border-color: #3D5AFE; color: #fff; }
+  .chip.on-teal { background: #00796B; border-color: #00796B; color: #fff; }
+  .grouplabel { color: #546E7A; font-size: 14px; font-weight: bold; margin: 8px 0 2px; }
+  .btn {
+    display: block; width: 100%; border: none; cursor: pointer;
+    font-family: inherit; font-size: 16px; font-weight: bold; color: #fff;
+    padding: 15px; border-radius: 14px; margin-top: 12px; transition: filter .15s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-blue { background: #3D5AFE; }
+  .btn-green { background: #2E7D32; }
+  .btn-grey { background: #546E7A; }
+  .note { color: #8D6E63; font-size: 12px; padding: 14px 4px 4px; }
+  .credit { text-align: center; color: #1A237E; font-weight: bold; font-size: 14px; padding: 14px 0 6px; }
+  .summary { color: #1A237E; font-weight: bold; font-size: 15px; margin-top: 14px; }
+  .empty { color: #C62828; font-size: 14px; padding: 10px 4px; }
+  .result-card { position: relative; }
+  .result-card.best { background: #F1FFF4; border-color: #43A047; }
+  .rtop { display: flex; gap: 14px; align-items: flex-start; }
+  .phoneart {
+    flex: 0 0 64px; width: 64px; height: 110px; border-radius: 14px;
+    border: 3px solid #263238; position: relative; overflow: hidden;
+  }
+  .phoneart .notch {
+    position: absolute; top: 5px; right: 50%; transform: translateX(50%);
+    width: 22px; height: 6px; background: #263238; border-radius: 4px;
+  }
+  .phoneart .glow {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(255,255,255,.45), transparent 55%);
+  }
+  .rinfo { flex: 1; min-width: 0; }
+  .rank { font-size: 12px; font-weight: bold; color: #78909C; }
+  .rank.best { color: #2E7D32; }
+  .pname { font-size: 18px; font-weight: bold; color: #1A237E; }
+  .pprice { font-size: 20px; font-weight: bold; }
+  .pusd { font-size: 12px; color: #78909C; }
+  .bar { width: 150px; height: 8px; background: #E3E7EF; border-radius: 6px; overflow: hidden; margin: 2px 0 6px; }
+  .bar > div { height: 100%; border-radius: 6px; }
+  .barlabel { font-size: 12px; color: #455A64; }
+  .tags { font-size: 12px; font-weight: bold; margin-top: 6px; }
+  .tags.ok { color: #2E7D32; } .tags.est { color: #EF6C00; }
+  .plist { font-size: 14px; margin-top: 8px; white-space: pre-line; }
+  .plist.strong { color: #1B5E20; } .plist.nice { color: #33691E; }
+  .plist.light { color: #607D8B; } .plist.cons { color: #C62828; }
+  .details { display: none; margin-top: 10px; border-top: 1px dashed #D5DAE5; padding-top: 10px; }
+  .details.open { display: block; }
+  .details h3 { color: #1A237E; font-size: 15px; margin: 10px 0 4px; }
+  .specrow { display: flex; gap: 10px; padding: 3px 0; font-size: 13px; }
+  .specrow .k { flex: 0 0 95px; font-weight: bold; color: #455A64; }
+  .sbar { margin: 3px 0; }
+  .morebtn {
+    width: 100%; margin-top: 10px; text-align: center; cursor: pointer;
+    font-size: 14px; padding: 8px; border-radius: 20px;
+    border: 1px solid #D5DAE5; background: #EEF1F7; color: #37474F;
+  }
+  footer { text-align: center; padding: 6px 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📱 مختار الجوال</h1>
+    <div class="sub">قل لي ميزانيتك وأنا أرشّح لك أنسب جوال. بدون إعلانات.</div>
+    <div class="chips">
+      <span class="hchip">🚫 بدون إعلانات</span>
+      <span class="hchip" id="countChip">📱 ... جوال</span>
+      <span class="hchip">🌐 نفس قائمة التطبيق</span>
+    </div>
+    <div class="status" id="listStatus">جاري تحميل قائمة الجوالات...</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="homeCard1">
+    <h2>① كم ميزانيتك؟</h2>
+    <div class="row">
+      <input type="number" id="budget" placeholder="المبلغ" inputmode="decimal">
+      <select id="currency">
+        <option value="0" selected>USD دولار</option>
+        <option value="1">SAR ريال سعودي</option>
+        <option value="2">YER ريال يمني</option>
+        <option value="3">EUR يورو</option>
+      </select>
+    </div>
+    <div class="hint" style="margin-top:10px">سعر الصرف (كم وحدة = 1 دولار). عدّله حسب سوقك:</div>
+    <div class="row">
+      <input type="number" class="rate-input" id="rate" value="1" inputmode="decimal">
+    </div>
+    <div class="rate-status" id="rateStatus">سعر مخزّن (بدون إنترنت): 1 دولار = 1550 ريال يمني، قد يكون قديماً</div>
+    <div class="chipgrid">
+      <span class="chip" id="rateRefresh">🔄 تحديث سعر الصرف</span>
+    </div>
+    <input type="number" id="minBudget" placeholder="أقل مبلغ (اختياري)" inputmode="decimal" style="width:100%">
+  </section>
+
+  <section class="card">
+    <h2>② وش يهمك في الجوال؟ (اختياري)</h2>
+    <div class="hint">اضغط على ما يهمك. لو ما اخترت شيء أرتّب لك بتوازن.</div>
+    <div class="chipgrid" id="impChips"></div>
+    <div class="grouplabel">وش ما يهمك؟ (ما يدخل في الحساب)</div>
+    <div class="chipgrid" id="skipChips"></div>
+    <div class="grouplabel">الماركة (اختياري، بدون اختيار = كل الماركات)</div>
+    <div class="chipgrid" id="brandChips"></div>
+    <div class="grouplabel">شروط إضافية</div>
+    <div class="chipgrid" id="optChips"></div>
+  </section>
+
+  <button class="btn btn-blue" id="goBtn">🔍 رشّح لي أفضل الجوالات</button>
+  <button class="btn btn-green" id="easyBtn">⚡ بدون وجع راس: قيمة مقابل سعر</button>
+
+  <div class="note">ملاحظة صادقة: الدرجات رأي تقديري مبني على مراجعات منشورة، وليست اختبارات مخبرية. الأسعار تقريبية. الجوالات المكتوب عليها "تقديري" لم يتم التحقق من بياناتها. الصور رسومات توضيحية وليست صور حقيقية. الإنترنت يُستخدم فقط لجلب سعر الصرف وقائمة الجوالات، وكل شيء آخر يعمل بدونه.</div>
+  <div class="credit">تم تطوير هذا التطبيق بواسطة المبرمج أيمن</div>
+
+  <section id="results" style="display:none"></section>
+</main>
+
+<script>
+"use strict";
+const CUR = ["USD","SAR","YER","EUR"];
+const RATE = [1, 3.75, 1550, 0.92];
+const LIST_URL = "phones.json";
+const CRIT = ["الأداء والألعاب","البطارية","الكاميرا","الشاشة","برودة الجوال","قيمة مقابل سعر"];
+const BR = ["سامسونج","شاومي (Redmi/POCO)","هونر","ريلمي","إنفينكس/تكنو","آبل","جوجل","أخرى"];
+
+// Embedded fallback list (same as the app's built-in list)
+const EMBEDDED = {
+ "version": 1,
+ "updated": "2026-12-05",
+ "phones": [
+  {"name":"Infinix Hot 60 Pro+","usd":185,"g5":false,"nfc":true,"verified":true,"scores":[6, 8, 6, 8, 5, 7],"strong":"شاشة AMOLED 144Hz|بطارية 5160mAh مع شحن 45W|رام 8 وتخزين 256 UFS 2.2","nice":"معالج Helio G200|NFC|مقاوم IP65","light":"جسم نحيف 6mm","pros":"شاشة ممتازة للسعر|شحن سريع|تخزين سريع","cons":"بدون 5G|سخونة في الألعاب الطويلة (قبل تحديث أندرويد 16 بحسب تجربتك)|لا يوجد منفذ سماعة","note":"المواصفات من GSMArena. السعر 185$ من الفيديو، وفي جرير 779 ريال.","spec":"المعالج|Helio G200 (6nm)\nالشاشة|AMOLED 6.78 بوصة، 144Hz\nالرام والتخزين|8GB + 256GB (UFS 2.2)\nالكاميرا|50MP خلفية، 13MP أمامية\nالبطارية|5160mAh، شحن 45W\nأخرى|NFC، IP65، أندرويد 15، 155 جرام، 4G فقط"},
+  {"name":"Redmi Note 14 5G","usd":230,"g5":true,"nfc":true,"verified":true,"scores":[6, 7, 8, 9, 6, 7],"strong":"كاميرا 108MP مع OIS|شاشة AMOLED 120Hz|معالج Dimensity 7025 Ultra مع 5G","nice":"شحن 45W|زجاج Gorilla Glass 5","light":"IP64","pros":"كاميرا قوية للفئة|شاشة ممتازة|5G","cons":"تقارير تسخين مع الألعاب الثقيلة من بعض المستخدمين|سعره أعلى من الفئة الأدنى","note":"السعر التقريبي: سعر إطلاق أوروبي 299 يورو، والسعر الفعلي يختلف حسب السوق.","spec":"المعالج|Dimensity 7025 Ultra مع 5G\nالشاشة|AMOLED 6.67 بوصة، 120Hz\nالرام والتخزين|6GB أو 8GB + 128GB أو 256GB\nالكاميرا|108MP (OIS) + 8MP واسعة + 2MP ماكرو\nالبطارية|5110mAh، شحن 45W\nأخرى|IP64، Gorilla Glass 5"},
+  {"name":"Redmi Note 14 4G","usd":174,"g5":false,"nfc":false,"verified":true,"scores":[5, 8, 7, 9, 6, 8],"strong":"شاشة AMOLED 120Hz|كاميرا 108MP|بطارية 5500mAh","nice":"شحن 33W|معالج Helio G99 Ultra","light":"سعر منخفض","pros":"شاشة AMOLED بهذا السعر|بطارية كبيرة|كاميرا جيدة","cons":"بدون 5G|ما فيه NFC (غير مؤكد في كل الأسواق)|أداء متوسط","note":"السعر 174$ من MobGadgets (نوفمبر 2026). أداء الألعاب الثقيلة متوسط.","spec":"المعالج|Helio G99 Ultra\nالشاشة|AMOLED 6.67 بوصة، 120Hz\nالكاميرا|108MP + 2MP ماكرو، أمامية 20MP\nالبطارية|5500mAh، شحن 33W\nأخرى|4G فقط"},
+  {"name":"Honor X7c","usd":150,"g5":false,"nfc":true,"verified":true,"scores":[4, 9, 6, 5, 7, 6],"strong":"بطارية 6000mAh (حسب السوق 5200)|رام حتى 8GB|منفذ سماعة 3.5mm","nice":"NFC|شاشة 120Hz","light":"كاميرا 108MP","pros":"بطارية كبيرة|منفذ سماعة|برودة جيدة نسبياً","cons":"شاشة LCD بدقة HD+ فقط|معالج Snapdragon 685 ضعيف للألعاب|بدون 5G","note":"السعر تقريبي غير مؤكد. المواصفات من NanoReview/Notebookcheck.","spec":"المعالج|Snapdragon 685 (Adreno 610)\nالشاشة|LCD بدقة 1610x720، 6.77 بوصة، 120Hz\nالرام والتخزين|6GB أو 8GB + 128GB أو 256GB\nالكاميرا|108MP + عدسة ثانوية\nالبطارية|6000mAh (5200 في بعض الأسواق)\nأخرى|NFC، منفذ سماعة 3.5mm، حوالي 196 إلى 201 جرام، 4G فقط"},
+  {"name":"Honor X7d","usd":170,"g5":false,"nfc":true,"verified":true,"scores":[4, 10, 6, 5, 7, 6],"strong":"بطارية 6500mAh|شحن 35W|كاميرا 108MP","nice":"NFC|مقاوم IP65","light":"أندرويد 15","pros":"أقوى بطارية في القائمة|حديث|مقاوم للماء","cons":"شاشة LCD HD+|معالج Snapdragon 685 للاستخدام العادي فقط|بدون 5G","note":"السعر تقريباً 14,999 روبية هندية، تحويل تقريبي ومو مؤكد.","spec":"المعالج|Snapdragon 685\nالشاشة|LCD بدقة 1610x720، 6.77 بوصة، 120Hz\nالرام والتخزين|6GB أو 8GB + 128GB إلى 512GB\nالكاميرا|108MP\nالبطارية|6500mAh، شحن 35W\nأخرى|أندرويد 15، IP65، NFC، 208 جرام، 4G فقط"},
+  {"name":"Realme C75","usd":155,"g5":false,"nfc":false,"verified":true,"scores":[3, 9, 5, 5, 6, 6],"strong":"بطارية 6000mAh مع شحن 45W|مقاوم IP69|معالج Helio G92 Max","nice":"رام ممتد حتى 24GB|زجاج ArmorShell","light":"شاشة 90Hz","pros":"متين جداً|بطارية كبيرة وشحن سريع","cons":"أداء ضعيف في الألعاب (Genshin حوالي 21fps)|شاشة LCD|بدون 5G","note":"السعر 155$ تقريباً من الفلبين (P8,999).","spec":"المعالج|Helio G92 Max\nالشاشة|LCD 6.72 بوصة، 90Hz\nالرام والتخزين|8GB (+ رام ممتد) + 128GB أو 256GB\nالكاميرا|المصادر تختلف: 50MP أو 108MP\nالبطارية|6000mAh، شحن 45W\nأخرى|IP69، شهادة TÜV للمتانة، 4G"},
+  {"name":"POCO C85","usd":153,"g5":false,"nfc":false,"verified":true,"scores":[3, 9, 4, 5, 7, 5],"strong":"بطارية 6000mAh|شاشة كبيرة 6.9\"","nice":"شحن 33W|رام حتى 8GB","light":"كاميرا 50MP","pros":"بطارية كبيرة|سخونة خفيفة في الاختبارات","cons":"أضعف معالج في القائمة (Helio G81 Ultra)|بدون 5G ولا NFC|سعره مرتفع قياساً بمواصفاته","note":"السعر 153$ من Kimovil. تنبيه: يوجد إصدار هندي بمعالج مختلف.","spec":"المعالج|Helio G81 Ultra (النسخة الهندية بمعالج Dimensity 6300)\nالشاشة|LCD 6.9 بوصة، 120Hz\nالرام والتخزين|6GB + 128GB أو 8GB + 256GB (eMMC 5.1)\nالكاميرا|50MP خلفية، 8MP أمامية\nالبطارية|6000mAh، شحن 33W\nأخرى|4G فقط"},
+  {"name":"Samsung Galaxy A16 5G (تقديري)","usd":210,"g5":true,"nfc":true,"verified":false,"scores":[4, 7, 6, 7, 7, 5],"strong":"5G|شاشة AMOLED|تحديثات رسمية طويلة","nice":"NFC|سمعة ممتازة للضمان","light":"","pros":"تحديثات طويلة|شاشة جيدة","cons":"شحن أبطأ|أداء متوسط","note":"غير متحقق منه: بيانات من الذاكرة، راجع المواصفات والسعر قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Redmi Note 14 Pro 5G (تقديري)","usd":300,"g5":true,"nfc":true,"verified":false,"scores":[7, 7, 9, 9, 6, 8],"strong":"كاميرا 200MP|شاشة AMOLED 120Hz|أداء قوي للفئة","nice":"شحن 45W|مقاوم IP68","light":"","pros":"كاميرا ممتازة|شاشة ممتازة","cons":"قد يسخن بالألعاب الطويلة","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"POCO X7 Pro (تقديري)","usd":330,"g5":true,"nfc":true,"verified":false,"scores":[9, 8, 6, 8, 6, 9],"strong":"معالج Dimensity 8400 Ultra|بطارية 6000mAh|شحن 90W","nice":"شاشة AMOLED 120Hz|أداء ألعاب قوي","light":"","pros":"أفضل أداء للسعر|شحن سريع","cons":"كاميرا عادية|تسخين تحت الضغط الشديد","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy A56 5G (تقديري)","usd":450,"g5":true,"nfc":true,"verified":false,"scores":[6, 6, 8, 9, 7, 5],"strong":"شاشة AMOLED 120Hz|كاميرا ممتازة|تحديثات حتى 6 سنين","nice":"IP67|NFC","light":"","pros":"جودة بناء وشاشة|تحديثات طويلة","cons":"شحن 45W فقط|سعر مرتفع للأداء","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Google Pixel 9a (تقديري)","usd":499,"g5":true,"nfc":true,"verified":false,"scores":[7, 6, 9, 8, 7, 6],"strong":"أفضل معالجة صور|تحديثات 7 سنين|ذكاء اصطناعي","nice":"IP68|شاشة OLED","light":"","pros":"كاميرا ممتازة|تحديثات لسبع سنوات","cons":"شحن بطيء|سعر مرتفع نسبياً","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy S25 (تقديري)","usd":800,"g5":true,"nfc":true,"verified":false,"scores":[10, 6, 9, 10, 7, 6],"strong":"Snapdragon 8 Elite|شاشة 120Hz|كاميرا ممتازة","nice":"IP68|تحديثات 7 سنين","light":"","pros":"فئة رائدة|أداء خارق","cons":"بطارية متوسطة|سعر مرتفع","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"iPhone 16 (تقديري)","usd":800,"g5":true,"nfc":true,"verified":false,"scores":[10, 7, 9, 9, 7, 6],"strong":"معالج A18|كاميرا ممتازة|تحديثات طويلة جداً","nice":"NFC|IP68","light":"","pros":"أداء وثبات ممتازان|قيمة إعادة بيع عالية","cons":"شحن بطيء|سعر مرتفع","note":"غير متحقق منه: بيانات من الذاكرة.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy A06 (تقديري)","usd":110,"g5":false,"nfc":false,"verified":false,"scores":[2, 6, 3, 4, 6, 5],"strong":"بطارية 5000mAh|سعر منخفض|سمعة سامسونج","nice":"شاشة 6.7 بوصة","light":"","pros":"اقتصادي|ثقة العلامة","cons":"أداء ضعيف|كاميرا بسيطة","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Redmi 14C (تقديري)","usd":120,"g5":false,"nfc":false,"verified":false,"scores":[3, 8, 4, 5, 7, 6],"strong":"بطارية 5160mAh|شاشة 6.88 بوصة 120Hz|سعر منخفض","nice":"شحن 18W","light":"","pros":"اقتصادي|بطارية جيدة","cons":"معالج ضعيف|كاميرا عادية","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Tecno Spark 30 (تقديري)","usd":130,"g5":false,"nfc":true,"verified":false,"scores":[3, 7, 5, 6, 6, 6],"strong":"شاشة كبيرة|NFC|سعر منخفض","nice":"شحن سريع نسبياً","light":"","pros":"سعر جيد|مواصفات مقبولة","cons":"أداء متوسط|دعم تحديثات قصير","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy A26 5G (تقديري)","usd":280,"g5":true,"nfc":true,"verified":false,"scores":[5, 7, 7, 8, 7, 5],"strong":"5G|شاشة AMOLED|تحديثات رسمية طويلة","nice":"NFC|IP67","light":"","pros":"شاشة جيدة|تحديثات","cons":"معالج متوسط|شحن 25W","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Nothing Phone (3a) (تقديري)","usd":380,"g5":true,"nfc":true,"verified":false,"scores":[6, 7, 7, 9, 7, 7],"strong":"تصميم مميز|شاشة AMOLED|واجهة نظيفة","nice":"زر وإضاءة مميزة","light":"","pros":"واجهة خفيفة|تصميم مختلف","cons":"أداء ألعاب متوسط|التوفر قليل","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Redmi Note 14 Pro+ 5G (تقديري)","usd":380,"g5":true,"nfc":true,"verified":false,"scores":[7, 8, 9, 10, 6, 8],"strong":"كاميرا 200MP|شاشة AMOLED رائعة|شحن 90W","nice":"IP68|بطارية كبيرة","light":"","pros":"كاميرا وشاشة ممتازتان|شحن سريع جداً","cons":"قد يسخن بالألعاب الطويلة","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"POCO F7 (تقديري)","usd":400,"g5":true,"nfc":true,"verified":false,"scores":[9, 10, 6, 8, 6, 9],"strong":"Snapdragon 8s Gen 4|بطارية 6500mAh|ألعاب قوية","nice":"شاشة AMOLED 120Hz","light":"","pros":"أداء قوي|بطارية ضخمة","cons":"كاميرا عادية|حجم كبير","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy S24 FE (تقديري)","usd":500,"g5":true,"nfc":true,"verified":false,"scores":[8, 6, 8, 9, 7, 6],"strong":"كاميرا ممتازة|شاشة AMOLED 120Hz|تحديثات 7 سنين","nice":"IP68|NFC","light":"","pros":"جودة عالية|تحديثات طويلة","cons":"شحن 25W|سعر مرتفع","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"OnePlus 13 (تقديري)","usd":900,"g5":true,"nfc":true,"verified":false,"scores":[10, 9, 8, 10, 7, 7],"strong":"Snapdragon 8 Elite|بطارية 6000mAh وشحن 100W|شاشة ممتازة","nice":"IP69|كاميرا جيدة","light":"","pros":"أداء خارق|شحن سريع","cons":"سعر مرتفع|لا يتوفر رسمياً في كل مكان","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Google Pixel 9 Pro (تقديري)","usd":1000,"g5":true,"nfc":true,"verified":false,"scores":[8, 6, 10, 10, 6, 6],"strong":"أفضل معالجة صور|شاشة LTPO 120Hz|ذكاء اصطناعي","nice":"تحديثات 7 سنين|IP68","light":"","pros":"كاميرا ممتازة|برنامج نظيف","cons":"يسخن أحياناً|شحن متوسط","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"iPhone 16 Pro (تقديري)","usd":1000,"g5":true,"nfc":true,"verified":false,"scores":[10, 7, 10, 10, 7, 6],"strong":"معالج A18 Pro|كاميرا ممتازة|فيديو احترافي","nice":"Titanium|تحديثات طويلة","light":"","pros":"أداء وثبات|إعادة بيع عالية","cons":"سعر مرتفع|شحن بطيء","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"},
+  {"name":"Samsung Galaxy S25 Ultra (تقديري)","usd":1200,"g5":true,"nfc":true,"verified":false,"scores":[10, 8, 10, 10, 7, 6],"strong":"Snapdragon 8 Elite|كاميرا 200MP|قلم S Pen","nice":"شاشة 6.9 بوصة|تحديثات 7 سنين","light":"","pros":"فئة رائدة كاملة","cons":"ثقيل وغالي","note":"غير متحقق منه: بيانات من الذاكرة، راجع السعر والمواصفات قبل الشراء.","spec":"تفاصيل المواصفات|غير متحقق منها، راجع المواصفات الرسمية قبل الشراء"}
+ ]
+};
+
+let phones = [];
+let liveYer = -1;
+let imp = [false,false,false,false,false,false];
+let skip = [false,false,false,false,false,false];
+let brSel = [false,false,false,false,false,false,false,false];
+let f5g=false, fnfc=false, fver=false, cheapFirst=false;
+
+function brandOf(n){
+  n = n.toLowerCase();
+  if(n.includes("samsung")) return 0;
+  if(n.includes("redmi")||n.includes("poco")||n.includes("xiaomi")) return 1;
+  if(n.includes("honor")) return 2;
+  if(n.includes("realme")) return 3;
+  if(n.includes("infinix")||n.includes("tecno")) return 4;
+  if(n.includes("iphone")) return 5;
+  if(n.includes("pixel")) return 6;
+  return 7;
+}
+function validateList(o){
+  try{
+    const a = o.phones;
+    if(!Array.isArray(a) || a.length < 1) return null;
+    const out = [];
+    for(const p of a){
+      const nm = String(p.name||"");
+      const usd = Number(p.usd);
+      if(!nm || nm.length > 80 || !(usd > 0) || usd > 10000) return null;
+      const sc = p.scores;
+      if(!Array.isArray(sc) || sc.length !== 6) return null;
+      for(const s of sc){ if(!(Number(s) >= 1 && Number(s) <= 10)) return null; }
+      out.push({
+        name: nm, usd: usd, g5: !!p.g5, nfc: !!p.nfc, verified: !!p.verified,
+        s: sc.map(Number),
+        strong: String(p.strong||""), nice: String(p.nice||""), light: String(p.light||""),
+        pros: String(p.pros||""), cons: String(p.cons||""), note: String(p.note||""),
+        spec: String(p.spec||"") || "تفاصيل المواصفات|غير متوفرة"
+      });
+    }
+    return {list: out, ver: "الإصدار " + (o.version||"?") + " (" + (o.updated||"") + ")"};
+  }catch(e){ return null; }
+}
+function setPhones(v, info){
+  phones = v.list;
+  document.getElementById("listStatus").textContent = info;
+  document.getElementById("countChip").textContent = "📱 " + phones.length + " جوال";
+}
+function loadEmbedded(){
+  const v = validateList(EMBEDDED);
+  if(v) setPhones(v, "القائمة الأساسية المخزّنة داخل الصفحة، " + v.ver + ". عدد الجوالات: " + v.list.length);
+}
+function loadCached(){
+  try{
+    const c = localStorage.getItem("phoneList");
+    if(c){
+      const v = validateList(JSON.parse(c));
+      if(v){ setPhones(v, "قائمة محفوظة من آخر تحديث، " + v.ver + ". عدد الجوالات: " + v.list.length); return true; }
+    }
+  }catch(e){}
+  return false;
+}
+async function fetchList(){
+  const hadCache = loadCached();
+  if(!hadCache) loadEmbedded();
+  try{
+    const r = await fetch(LIST_URL, {cache: "no-store"});
+    if(!r.ok) throw new Error("http");
+    const text = await r.text();
+    if(text.length > 2000000) throw new Error("big");
+    const v = validateList(JSON.parse(text));
+    if(v){
+      try{ localStorage.setItem("phoneList", text); }catch(e){}
+      setPhones(v, "قائمة محدّثة من الإنترنت، " + v.ver + ". عدد الجوالات: " + v.list.length);
+    } else throw new Error("invalid");
+  }catch(e){
+    const el = document.getElementById("listStatus");
+    el.textContent = el.textContent + " (تعذر التحديث الآن، أستخدم المتوفر)";
+  }
+}
+async function fetchRate(){
+  const st = document.getElementById("rateStatus");
+  st.textContent = "جاري جلب سعر الصرف الحي لعدن...";
+  try{
+    const r = await fetch("https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/convert?from=USD&to=YER&amount=1&city=aden");
+    const j = await r.json();
+    if(j && j.success && j.data && Number(j.data.rate) > 0){
+      liveYer = Number(j.data.rate);
+      st.textContent = "سعر حي (عدن) من yemenrates.com: 1 دولار = " + Math.round(liveYer) + " ريال يمني. 1 ريال سعودي = " + Math.round(liveYer/3.75) + " يمني تقريباً";
+      if(document.getElementById("currency").value === "2") document.getElementById("rate").value = liveYer;
+      return;
+    }
+    throw new Error("bad");
+  }catch(e){
+    st.textContent = "ما قدرت أجلب السعر الحي، أستخدم السعر المخزّن (1 دولار = 1550 يمني) وتقدر تعدّله";
+  }
+}
+
+function buildChips(){
+  const mk = (labels, state, onClass, host, cb) => {
+    const h = document.getElementById(host); h.innerHTML = "";
+    labels.forEach((t, i) => {
+      const c = document.createElement("span");
+      c.className = "chip" + (state[i] ? " " + onClass : "");
+      c.textContent = t;
+      c.onclick = () => { cb(i); buildChips(); };
+      h.appendChild(c);
+    });
+  };
+  mk(CRIT, imp, "on-green", "impChips", i => { imp[i] = !imp[i]; if(imp[i]) skip[i] = false; });
+  mk(CRIT, skip, "on-red", "skipChips", i => { skip[i] = !skip[i]; if(skip[i]) imp[i] = false; });
+  mk(BR, brSel, "on-purple", "brandChips", i => { brSel[i] = !brSel[i]; });
+  mk(["5G لازم","NFC لازم","المتحقق منها فقط","الأرخص أولاً"], [f5g,fnfc,fver,cheapFirst], "on-blue", "optChips", i => {
+    if(i===0) f5g=!f5g; else if(i===1) fnfc=!fnfc; else if(i===2) fver=!fver; else cheapFirst=!cheapFirst;
+  });
+}
+document.getElementById("currency").onchange = function(){
+  const i = Number(this.value);
+  document.getElementById("rate").value = (i===2 && liveYer>0) ? liveYer : RATE[i];
+};
+document.getElementById("rateRefresh").onclick = fetchRate;
+
+function score(p, w){
+  let s=0, t=0;
+  for(let i=0;i<6;i++){ s += p.s[i]*w[i]; t += w[i]; }
+  return t===0 ? 0 : s/t;
+}
+function bullets(s){
+  return s.split("|").map(x=>x.trim()).filter(x=>x).map(x=>"• "+x).join("\n");
+}
+function barHTML(v, label){
+  const col = v>=7.5 ? "#43A047" : (v>=5 ? "#FFB300" : "#E53935");
+  const pct = Math.min(10, v)/10*100;
+  return '<div class="sbar"><div class="barlabel">'+label+'</div><div class="bar"><div style="width:'+pct+'%;background:'+col+'"></div></div></div>';
+}
+function artHTML(name){
+  let h = 0; for(const ch of name) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+  const hues = [210, 230, 260, 190, 170, 300, 20, 150];
+  const hue = hues[h % hues.length];
+  const letter = name.trim().charAt(0).toUpperCase();
+  return '<div class="phoneart" style="background:linear-gradient(160deg,hsl('+hue+',70%,55%),hsl('+hue+',75%,35%))">'
+       + '<div class="notch"></div><div class="glow"></div>'
+       + '<div style="position:absolute;bottom:10px;right:0;left:0;text-align:center;color:rgba(255,255,255,.9);font-weight:bold;font-size:22px">'+letter+'</div></div>';
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function run(easy){
+  const bud = parseFloat(document.getElementById("budget").value);
+  if(!(bud > 0)){ alert("اكتب المبلغ أولاً"); return; }
+  const rt = parseFloat(document.getElementById("rate").value);
+  if(!(rt > 0)){ alert("سعر الصرف غير صحيح"); return; }
+  const cn = CUR[Number(document.getElementById("currency").value)];
+  const budUsd = bud / rt;
+  let minUsd = 0;
+  const mb = parseFloat(document.getElementById("minBudget").value);
+  if(mb > 0) minUsd = mb / rt;
+  const anyBr = brSel.some(x=>x);
+  const ok = phones.filter(p =>
+    p.usd <= budUsd && p.usd >= minUsd &&
+    (!anyBr || brSel[brandOf(p.name)]) &&
+    (!f5g || p.g5) && (!fnfc || p.nfc) && (!fver || p.verified)
+  );
+  const w = [];
+  for(let i=0;i<6;i++) w[i] = easy ? (i===5?3:1) : (skip[i]?0:(imp[i]?3:1));
+
+  const R = document.getElementById("results");
+  R.style.display = "block";
+  let html = '<button class="btn btn-grey" id="backBtn">⬅ تغيير الميزانية أو الاختيارات</button>';
+  html += '<div class="summary">ميزانيتك ≈ ' + Math.round(budUsd) + ' دولار  |  ' + (easy ? "وضع قيمة مقابل سعر" : "ترشيحات حسب أولوياتك") + '</div>';
+
+  if(ok.length === 0){
+    let cheap = phones[0];
+    for(const p of phones) if(p.usd < cheap.usd) cheap = p;
+    html += '<div class="empty">ما في جوال في قائمتي ضمن هذه الميزانية والشروط. أرخص جوال عندي: ' + esc(cheap.name) + ' بحوالي ' + Math.round(cheap.usd*rt) + ' ' + cn + '. ارفع الميزانية أو شيل شرط 5G/NFC.</div>';
+    R.innerHTML = html;
+    bindBack(); window.scrollTo({top:0, behavior:"smooth"}); return;
+  }
+  ok.sort((a,b) => cheapFirst ? (a.usd - b.usd) : (score(b,w) - score(a,w)));
+  const n = Math.min(ok.length, easy ? 3 : 10);
+  for(let i=0;i<n;i++){
+    const p = ok[i], sc = score(p,w), best = (i===0);
+    html += '<div class="card result-card' + (best&&easy?' best':'') + '">';
+    html += '<div class="rtop">' + artHTML(p.name);
+    html += '<div class="rinfo">';
+    html += '<div class="rank' + (best?' best':'') + '">' + (best ? "⭐ الأفضل لك" : "المرتبة " + (i+1)) + '</div>';
+    html += '<div class="pname">' + esc(p.name) + '</div>';
+    html += '<div class="pprice">≈ ' + Math.round(p.usd*rt) + ' ' + cn + '</div>';
+    html += '<div class="pusd">(' + p.usd + ' دولار تقريباً)</div>';
+    html += barHTML(sc, "التقييم " + sc.toFixed(1) + "/10");
+    html += '</div></div>';
+    const tags = (p.g5 ? "5G" : "4G") + (p.nfc ? "  •  NFC" : "");
+    html += '<div class="tags ' + (p.verified ? "ok" : "est") + '">' + tags + (p.verified ? "  •  مواصفات متحقق منها" : "  •  تقديري غير متحقق") + '</div>';
+    if(easy){
+      html += '<div class="plist strong">💪 مميزات قوية\n' + esc(bullets(p.strong)) + '</div>';
+      html += '<div class="plist nice">🙂 مميزات لطيفة\n' + esc(bullets(p.nice)) + '</div>';
+      if(p.light) html += '<div class="plist light">🪶 ميزة خفيفة\n' + esc(bullets(p.light)) + '</div>';
+    }
+    html += '<div class="details" id="det'+i+'">';
+    html += '<h3>📋 المواصفات</h3>';
+    for(const line of p.spec.split("\n")){
+      const kv = line.split("|");
+      html += '<div class="specrow"><span class="k">' + esc(kv[0]) + '</span><span>' + esc(kv.length>1?kv.slice(1).join("|"):"") + '</span></div>';
+    }
+    html += '<h3>📊 الدرجات (رأي تقديري)</h3>';
+    for(let k=0;k<6;k++) html += barHTML(p.s[k], CRIT[k] + ": " + p.s[k] + "/10");
+    html += '<h3>👍 الإيجابيات</h3><div class="plist strong">' + esc(bullets(p.pros)) + '</div>';
+    html += '<h3>👎 السلبيات</h3><div class="plist cons">' + esc(bullets(p.cons)) + '</div>';
+    html += '<div class="note">ℹ ' + esc(p.note) + '</div>';
+    html += '</div>';
+    html += '<div class="morebtn" data-det="det'+i+'">عرض كل التفاصيل ▼</div>';
+    html += '</div>';
+  }
+  html += '<div class="credit">تم تطوير هذا التطبيق بواسطة المبرمج أيمن</div>';
+  R.innerHTML = html;
+  bindBack();
+  R.querySelectorAll(".morebtn").forEach(b => b.onclick = () => {
+    const d = document.getElementById(b.dataset.det);
+    const open = d.classList.toggle("open");
+    b.textContent = open ? "إخفاء التفاصيل ▲" : "عرض كل التفاصيل ▼";
+  });
+  R.scrollIntoView({behavior:"smooth"});
+}
+function bindBack(){
+  document.getElementById("backBtn").onclick = () => {
+    document.getElementById("results").style.display = "none";
+    document.getElementById("results").innerHTML = "";
+    window.scrollTo({top:0, behavior:"smooth"});
+  };
+}
+document.getElementById("goBtn").onclick = () => run(false);
+document.getElementById("easyBtn").onclick = () => run(true);
+
+buildChips();
+fetchList();
+fetchRate();
+</script>
+</body>
+</html>
