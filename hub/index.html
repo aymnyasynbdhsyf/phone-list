@@ -3,149 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#070B1A">
 <title>ركن أيمن</title>
 <style>
-:root{--bg:#0B1020;--card:#141B34;--card2:#1A2342;--line:#26305A;--txt:#EDF0FF;--mut:#8B94C4;--acc:#5B7CFF;--acc2:#8A5BFF;--grn:#22C55E;--amb:#F59E0B;--red:#EF4444}
+:root{--bg:#070B1A;--card:rgba(24,32,66,.72);--card2:rgba(30,40,82,.8);--line:rgba(120,140,255,.18);--txt:#EEF1FF;--mut:#8F99CC;--acc:#6D8CFF;--acc2:#A06BFF;--grn:#34D399;--amb:#FBBF24;--red:#F87171;--pink:#F472B6}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#1B2B66 0%,var(--bg) 55%),var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
-.app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:116px}
-header{padding:22px 18px 10px;display:flex;align-items:center;gap:14px}
-.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 14px rgba(91,124,255,.45))}
-header h1{font-size:24px;line-height:1.2;background:linear-gradient(90deg,#7DA2FF,#C09BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html,body{min-height:100%}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden;position:relative}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+body::before{width:420px;height:420px;background:#2C48C9;top:-140px;right:-120px;animation:float1 14s ease-in-out infinite alternate}
+body::after{width:380px;height:380px;background:#6B2FD0;bottom:-120px;left:-140px;animation:float2 17s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(-60px,80px) scale(1.15)}}
+@keyframes float2{to{transform:translate(70px,-90px) scale(1.2)}}
+.pattern{position:fixed;inset:0;z-index:-1;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l8 8-8 8-8-8zM4 30l8-8 8 8-8 8zM56 30l-8-8-8 8 8 8zM30 56l-8-8 8-8 8 8z' fill='none' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E")}
+.app{max-width:760px;margin:0 auto;min-height:100vh;padding-bottom:150px}
+header{padding:20px 18px 6px;display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;flex:none;filter:drop-shadow(0 8px 18px rgba(109,140,255,.55))}
+header h1{font-size:26px;line-height:1.15;background:linear-gradient(90deg,#8FB0FF,#D1A8FF,#8FB0FF);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
 header p{color:var(--mut);font-size:12.5px}
-section{display:none;padding:8px 16px 20px;animation:fade .25s}
-section.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-.card h2{font-size:17px;margin-bottom:4px}
+section{display:none;padding:10px 16px 20px}
+section.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06)}
+.card h2{font-size:16.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h2 svg{color:var(--acc)}
 .hint{color:var(--mut);font-size:12.5px}
-.cur{display:flex;align-items:center;gap:10px;background:#0E1430;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:10px}
-.cur:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,124,255,.22)}
-.cur .flag{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;flex:none}
+.ico{display:inline-flex;vertical-align:middle}
+/* regions */
+.regs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.regs::-webkit-scrollbar{display:none}
+.reg{flex:none;border:1px solid var(--line);background:rgba(27,37,80,.7);color:#C9D3FF;border-radius:30px;padding:8px 16px;font-size:13.5px;font-weight:bold;font-family:inherit;display:flex;align-items:center;gap:7px;transition:.2s}
+.reg i{width:8px;height:8px;border-radius:50%;background:#55608F;display:block}
+.reg i.api{background:var(--grn);box-shadow:0 0 8px var(--grn)}
+.reg i.old{background:var(--amb);box-shadow:0 0 8px var(--amb)}
+.reg i.man{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.reg.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(109,140,255,.45)}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:18px;margin-bottom:14px;background:linear-gradient(135deg,#2B45D6 0%,#6A33D6 55%,#B03FBF 100%);box-shadow:0 16px 40px rgba(80,60,220,.4)}
+.hero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);top:-90px;left:-60px}
+.hero::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.09);bottom:-60px;right:-30px}
+.hero>*{position:relative;z-index:1}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero .rn{font-size:15px;font-weight:bold;opacity:.95}
+.badge{font-size:11px;font-weight:bold;padding:3px 11px;border-radius:20px;background:rgba(255,255,255,.2)}
+.badge.api{background:rgba(52,211,153,.28);color:#C9FFE8}
+.badge.old{background:rgba(251,191,36,.28);color:#FFEFC2}
+.badge.man{background:rgba(255,255,255,.25)}
+.badge.none{background:rgba(248,113,113,.3);color:#FFE0E0}
+.hero .big{margin-top:6px;font-size:13px;opacity:.9}
+.hero .num{font-size:46px;font-weight:800;line-height:1.1;direction:ltr;text-align:right;letter-spacing:-1px}
+.hero .num small{font-size:15px;font-weight:bold;opacity:.9;letter-spacing:0;margin-inline-start:6px}
+.pills{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{background:rgba(0,0,0,.22);border-radius:14px;padding:5px 12px;font-size:12px}
+.pill b{font-size:14px;direction:ltr;display:inline-block}
+.mode{display:flex;background:rgba(0,0,0,.28);border-radius:16px;padding:4px;margin-top:12px}
+.mode button{flex:1;border:0;background:transparent;color:#E4E8FF;border-radius:12px;padding:8px 4px;font-family:inherit;font-size:12.5px;font-weight:bold;transition:.2s}
+.mode button.on{background:#fff;color:#3B2FC9;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* calc */
+.cur{display:flex;align-items:center;gap:12px;background:rgba(8,12,32,.7);border:1px solid var(--line);border-radius:20px;padding:10px 14px;margin-top:10px;transition:.2s}
+.cur:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px rgba(109,140,255,.2)}
+.cur .flag{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .cur .nm{min-width:74px;font-size:13px;font-weight:bold}
 .cur .nm small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
 .cur input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--txt);font-size:24px;font-weight:bold;text-align:left;direction:ltr;font-family:inherit}
-.btn,.chip{border:1px solid var(--line);background:#1B2550;color:#C9D3FF;border-radius:14px;padding:9px 14px;font-size:13px;font-weight:bold;font-family:inherit;cursor:pointer}
-.btn.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#fff}
-.btn:active,.chip:active{transform:scale(.97)}
+.cur input:disabled{opacity:.3}
+.btn,.chip{border:1px solid var(--line);background:rgba(34,46,102,.8);color:#D3DBFF;border-radius:15px;padding:9px 15px;font-size:13px;font-weight:bold;font-family:inherit;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.btn.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#fff;box-shadow:0 6px 16px rgba(109,140,255,.35)}
+.btn.warn{border-color:rgba(251,191,36,.5);color:var(--amb)}
+.btn:active,.chip:active,.reg:active{transform:scale(.96)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.rate{display:flex;align-items:center;gap:10px;margin-top:10px}
-.rate input{width:110px;background:#0E1430;border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--txt);font-size:16px;font-weight:bold;direction:ltr;text-align:center;font-family:inherit}
-.status{font-size:12px;margin-top:10px;font-weight:bold}
-.ok{color:#34D399}.warn{color:var(--amb)}
-.pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick{background:#0E1430;border:1px dashed #3A4780;border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.pick.has{border-style:solid;border-color:var(--acc)}
-.pick .plus{font-size:30px;color:var(--acc)}
-.pick .pn{font-size:13px;font-weight:bold}
-.pick img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#0E1430}
-.pick .ph{width:64px;height:64px;border-radius:14px;background:#1B2550;display:flex;align-items:center;justify-content:center;font-size:30px}
-table{width:100%;border-collapse:separate;border-spacing:0 6px}
-td.k{color:var(--mut);font-size:12px;width:26%;text-align:center}
-td.v{background:#0E1430;padding:8px 6px;font-size:13px;text-align:center;border-radius:12px;font-weight:bold}
-td.v.win{background:rgba(34,197,94,.16);color:#7CF0A8;box-shadow:inset 0 0 0 1px rgba(34,197,94,.5)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{font-size:12.5px;margin-top:8px;line-height:1.8}
+.ok{color:var(--grn)}.warn{color:var(--amb)}.bad{color:var(--red)}
+.src{font-size:11.5px;color:var(--mut);margin-top:6px}
+.alert{border-radius:16px;padding:10px 13px;font-size:12.5px;margin-top:10px;line-height:1.8}
+.alert.a{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#FDE7A8}
+.alert.r{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#FFC9C9}
+.alert.i{background:rgba(109,140,255,.12);border:1px solid rgba(109,140,255,.35);color:#D0DAFF}
+.lrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow .nm{font-weight:bold;font-size:14px;flex:1}
+.lrow .nm small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
+.lrow .vals{font-size:12px;color:#CBD3FF;text-align:left;direction:ltr;line-height:1.5}
+.lrow .vals b{color:#fff}
+/* compare */
+.pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.vs{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--pink));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.4);border:3px solid #0E1330}
+.pick{background:rgba(8,12,32,.7);border:1.5px dashed rgba(120,140,255,.4);border-radius:22px;padding:14px 8px;text-align:center;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.2s}
+.pick.has{border-style:solid;border-color:transparent;background:linear-gradient(rgba(14,19,48,.95),rgba(14,19,48,.95)) padding-box,linear-gradient(135deg,var(--c1),var(--c2)) border-box;border:1.5px solid transparent}
+.pick .plus{width:44px;height:44px;border-radius:50%;background:rgba(109,140,255,.18);display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.pick .pn{font-size:13px;font-weight:bold;padding:0 6px}
+.pick img{width:74px;height:74px;object-fit:contain;border-radius:14px}
+.phart{width:74px;height:74px;display:flex;align-items:center;justify-content:center}
+.legend{display:flex;justify-content:center;gap:18px;font-size:12px;margin-top:2px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:4px;display:block}
+.radar{display:block;margin:6px auto 0;max-width:100%}
+table{width:100%;border-collapse:separate;border-spacing:0 7px}
+td.k{color:var(--mut);font-size:11.5px;width:25%;text-align:center;line-height:1.4}
+td.v{background:rgba(8,12,32,.7);padding:9px 6px;font-size:13px;text-align:center;border-radius:14px;font-weight:bold}
+td.v.win{background:linear-gradient(180deg,rgba(52,211,153,.22),rgba(52,211,153,.1));color:#8CF5C4;box-shadow:inset 0 0 0 1px rgba(52,211,153,.5)}
 td.v small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
-.bar{height:7px;background:#1E2854;border-radius:5px;margin-top:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:5px}
-.win .bar i{background:linear-gradient(90deg,#16A34A,#4ADE80)}
-.sum{font-size:15px;font-weight:bold;text-align:center;padding:6px 0}
-.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(245,158,11,.15);color:var(--amb);font-weight:bold}
-.tag.g{background:rgba(34,197,94,.15);color:#4ADE80}
-.guide{padding:0;overflow:hidden}
-.guide summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;gap:12px;font-weight:bold;font-size:15px}
-.guide summary::-webkit-details-marker{display:none}
-.guide summary .ic{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex:none}
-.guide summary::after{content:"‹";margin-inline-start:auto;font-size:22px;color:var(--mut);transition:.2s}
-.guide[open] summary::after{transform:rotate(-90deg)}
-.guide .body{padding:0 16px 16px}
-.guide .body h3{font-size:14px;color:#9FB2FF;margin:12px 0 4px}
-.guide .body p,.guide .body li{font-size:13.5px;color:#D5DBFF}
-.guide .body ul{padding-inline-start:20px}
-.guide .body li{margin:4px 0}
+.bar{height:7px;background:rgba(255,255,255,.08);border-radius:5px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:5px;transition:width .6s}
+.win .bar i{background:linear-gradient(90deg,#10B981,#6EE7B7)}
+.sum{font-size:15px;font-weight:bold;text-align:center;padding:4px 0 8px}
+.tag{display:inline-block;font-size:10.5px;padding:0 8px;border-radius:10px;background:rgba(251,191,36,.16);color:var(--amb);font-weight:bold}
+/* guides */
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{border-radius:24px;padding:16px 14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-align:right;border:0;font-family:inherit;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.gc::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);bottom:-40px;left:-30px}
+.gc svg{position:relative;z-index:1}
+.gc b{font-size:15.5px;line-height:1.4;position:relative;z-index:1}
+.gc small{opacity:.85;font-size:11.5px;position:relative;z-index:1}
+#sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;display:none}
+#sheet.on{display:block;animation:rise .3s}
+#sheet .in{max-width:760px;margin:0 auto;padding:0 16px 140px}
+.shead{padding:46px 18px 22px;margin:0 -16px 16px;color:#fff;position:relative;overflow:hidden}
+.shead h2{font-size:22px;position:relative}
+.shead p{opacity:.9;font-size:13px;position:relative}
+.shead svg{position:relative;margin-bottom:6px}
+.back{position:absolute;top:14px;left:14px;z-index:3;border:0;background:rgba(0,0,0,.3);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.step{display:flex;gap:12px;margin-bottom:14px}
+.step .n{flex:none;width:32px;height:32px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(109,140,255,.4)}
+.step h3{font-size:15px;color:#C4D0FF;margin-bottom:2px}
+.step p,.step li{font-size:13.5px;color:#DDE2FF}
+.step ul{padding-inline-start:18px}
+.step li{margin:3px 0}
+.tip{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);border-radius:16px;padding:10px 13px;font-size:13px;color:#C6F7E1;margin:6px 0 16px}
 .note{color:var(--mut);font-size:11.5px;margin:10px 0}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(16,22,48,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav .cr{text-align:center;font-size:11px;color:#9FB2FF;font-weight:bold;padding-bottom:5px}
-nav .in{max-width:760px;margin:0 auto;display:flex;gap:6px}
-nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:7px 2px;border-radius:16px;font-family:inherit;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+nav .wrap{max-width:560px;margin:0 auto;background:rgba(18,25,58,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:6px 6px 8px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+nav .cr{text-align:center;font-size:11px;color:#A9BAFF;font-weight:bold;padding:2px 0 5px}
+nav .in{display:flex;gap:4px;position:relative}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:7px 2px;border-radius:20px;font-family:inherit;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.25s;position:relative;z-index:1}
 nav button .e{display:flex}
-nav button.on{background:linear-gradient(180deg,rgba(91,124,255,.28),rgba(138,91,255,.18));color:#fff}
-.credit{text-align:center;color:#7C86B8;font-size:11.5px;padding:6px 16px 16px}
-.credit b{color:#B9C4FF}
-#modal{position:fixed;inset:0;background:rgba(5,8,20,.85);z-index:50;display:none;flex-direction:column}
-#modal.on{display:flex}
-#modal .box{margin:auto;width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;padding:16px;background:var(--bg)}
-#modal input{width:100%;background:#0E1430;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;color:var(--txt);font-size:16px;font-family:inherit;outline:0}
-#plist{flex:1;overflow:auto;margin-top:10px}
-.it{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
-.it:active{background:#1B2550}
+nav button.on{color:#fff;background:linear-gradient(135deg,rgba(109,140,255,.55),rgba(160,107,255,.45));box-shadow:0 6px 16px rgba(109,140,255,.3)}
+.credit{text-align:center;color:#6E79AD;font-size:11.5px;padding:6px 16px 10px}
+.credit a{color:#9FB2FF}
+.modal{position:fixed;inset:0;background:rgba(3,5,16,.8);z-index:80;display:none;flex-direction:column;justify-content:flex-end;backdrop-filter:blur(4px)}
+.modal.on{display:flex}
+.modal .box{margin:0 auto;width:100%;max-width:560px;max-height:92%;display:flex;flex-direction:column;padding:18px 16px calc(16px + env(safe-area-inset-bottom));background:#0E1432;border:1px solid var(--line);border-radius:28px 28px 0 0;animation:up .3s}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.modal input.t{width:100%;background:rgba(8,12,32,.9);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--txt);font-size:16px;font-family:inherit;outline:0;direction:ltr;text-align:left}
+.modal input.t:focus{border-color:var(--acc)}
+.modal label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 5px}
+.modal h3{font-size:17px;margin-bottom:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#plist{flex:1;overflow:auto;margin-top:10px;min-height:200px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+.it:active{background:rgba(109,140,255,.15)}
 .it small{color:var(--mut)}
 </style>
 </head>
 <body>
+<div class="pattern"></div>
 <div class="app">
 <header>
-<svg class="logo" viewBox="0 0 100 100" aria-label="Ayman"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D8CFF"/><stop offset="1" stop-color="#9B5BFF"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#g)"/><path d="M50 22 L74 78 H62 L57 65 H43 L38 78 H26 Z M50 40 L46 55 H54 Z" fill="#fff" fill-rule="evenodd"/></svg>
+<svg class="logo" viewBox="0 0 100 100" aria-label="Ayman"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D8CFF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#g)"/><path d="M50 22 L74 78 H62 L57 65 H43 L38 78 H26 Z M50 40 L46 55 H54 Z" fill="#fff" fill-rule="evenodd"/></svg>
 <div><h1>ركن أيمن</h1><p>عملات • مقارنة جوالات • أدلة</p></div>
 </header>
 
-<!-- 1 العملات -->
 <section id="s-cur" class="on">
+<div class="regs" id="regs"></div>
+<div id="hero"></div>
 <div class="card">
-<h2>حاسبة العملات (سعر عدن)</h2>
-<div class="hint">اكتب في أي خانة وتتحدث الباقي مباشرة.</div>
-<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#C0392B,#7E1F14)">ر.ي</span><div class="nm">ريال يمني<small>YER</small></div><input id="yer" inputmode="decimal" placeholder="0"></div>
-<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#16A34A,#0B6B31)">ر.س</span><div class="nm">ريال سعودي<small>SAR</small></div><input id="sar" inputmode="decimal" placeholder="0"></div>
-<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#5B7CFF,#8A5BFF)">$</span><div class="nm">دولار<small>USD</small></div><input id="usd" inputmode="decimal" placeholder="0"></div>
+<h2 id="calcT"></h2>
+<div class="hint" id="calcH">اكتب في أي خانة وتتحدث الباقي مباشرة.</div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#D64545,#8B1E1E)">ر.ي</span><div class="nm">ريال يمني<small>YER</small></div><input id="yer" inputmode="decimal" placeholder="0"></div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#22B35E,#0B6B31)">ر.س</span><div class="nm">ريال سعودي<small>SAR</small></div><input id="sar" inputmode="decimal" placeholder="0"></div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#6D8CFF,#A06BFF)">$</span><div class="nm">دولار<small>USD</small></div><input id="usd" inputmode="decimal" placeholder="0"></div>
 <div class="chips" id="quick"></div>
 </div>
-<div class="card">
-<h2>سعر الصرف</h2>
-<div class="rate"><span class="hint">1 دولار =</span><input id="rate" inputmode="decimal"><span class="hint">ريال يمني</span><button class="btn pri" id="refresh" style="margin-inline-start:auto">تحديث</button></div>
-<div class="status" id="rstat"></div>
-<div class="hint" style="margin-top:6px" id="sarline"></div>
-<div class="note">السعر يتغير حسب الصراف والمنطقة. عدّل الرقم يدوياً إذا سعر السوق عندك مختلف. الريال السعودي محسوب من الدولار على ربط 3.75 (وليس سعراً مستقلاً).</div>
-</div>
+<div class="card" id="regcard"></div>
+<div class="card"><h2 id="allT"></h2><div class="hint">اضغط على أي منطقة لتستخدم سعرها في الحاسبة.</div><div id="reglist" style="margin-top:6px"></div></div>
 </section>
 
-<!-- 2 المقارنة -->
 <section id="s-cmp">
 <div class="card">
-<h2>قارن جوالين</h2>
-<div class="hint" style="margin-bottom:10px">اضغط على كل خانة واختر جوال.</div>
-<div class="pickrow"><div class="pick" id="pa"></div><div class="pick" id="pb"></div></div>
+<h2 id="cmpT"></h2>
+<div class="hint" style="margin-bottom:12px">اضغط على كل خانة واختر جوال.</div>
+<div class="pickrow"><div class="pick" id="pa"></div><div class="pick" id="pb"></div><div class="vs">VS</div></div>
 </div>
 <div id="cmpout"></div>
 </section>
 
-<!-- 4 الأدلة -->
 <section id="s-gd">
-<div class="card" style="padding:12px 16px"><h2>أدلة بالعربي</h2><div class="hint">نصائح عامة مختصرة. اضغط على الدليل لتفتحه.</div></div>
-<div id="guides"></div>
+<div class="card" style="padding:14px 16px"><h2 id="gdT"></h2><div class="hint">نصائح عامة مختصرة من إعدادنا. اختر دليلاً لتفتحه.</div></div>
+<div class="gcards" id="gcards"></div>
 </section>
 
-<div class="credit">بدون إعلانات • الأسعار تقريبية وتقييمات الجوالات رأي وليست اختبارات</div>
+<div class="credit">بدون إعلانات • الأسعار تقريبية وتقييمات الجوالات رأي وليست اختبارات<br>مصدر أسعار الصرف (عدن وصنعاء): أسعار اليمن - yemenrates.com</div>
 </div>
 
-<nav><div class="cr">تم تطوير هذا التطبيق بواسطة المبرمج أيمن</div><div class="in">
-<button data-t="cur" class="on"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.100 2-2.500 2c-1 0-1.900-.4-2.500-1.200M12 6v2M12 16v2"/></svg></span>العملات</button>
-<button data-t="cmp"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="8" height="14" rx="2"/><rect x="13.500" y="5" width="8" height="14" rx="2"/><path d="M5.500 16h2M16.500 16h2"/></svg></span>المقارنة</button>
-<button data-t="gd"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v16H6.500A2.500 2.500 0 0 0 4 21.500z"/><path d="M4 19V5.500M9 8h7M9 12h5"/></svg></span>الأدلة</button>
-</div></nav>
+<nav><div class="wrap"><div class="cr">تم تطوير هذا التطبيق بواسطة المبرمج أيمن</div><div class="in">
+<button data-t="cur" class="on"><span class="e" data-ic="coin"></span>العملات</button>
+<button data-t="cmp"><span class="e" data-ic="phones"></span>المقارنة</button>
+<button data-t="gd"><span class="e" data-ic="book"></span>الأدلة</button>
+</div></div></nav>
 
-<div id="modal"><div class="box"><input id="q" placeholder="ابحث عن جوال..." autocomplete="off"><div id="plist"></div><button class="btn" id="mclose" style="margin-top:10px">إغلاق</button></div></div>
+<div id="sheet"><button class="back" id="sback" aria-label="رجوع">›</button><div class="in" id="sin"></div></div>
 
-<script src="data.js" onerror="void 0"></script>
-<script src="imgs.js" onerror="void 0"></script>
-<script>
+<div class="modal" id="modal"><div class="box"><input class="t" id="q" placeholder="ابحث عن جوال..." autocomplete="off" style="direction:rtl;text-align:right"><div id="plist"></div><button class="btn" id="mclose" style="margin-top:10px;justify-content:center">إغلاق</button></div></div>
+
+<div class="modal" id="emodal"><div class="box" style="overflow:auto">
+<h3 id="etitle"></h3><div class="hint" id="esub"></div>
+<div id="enamewrap" style="display:none"><label>اسم المنطقة</label><input class="t" id="ename" style="direction:rtl;text-align:right" placeholder="مثال: لحج"></div>
+<div class="g2"><div><label>الدولار - شراء</label><input class="t" id="e_ub" inputmode="decimal"></div><div><label>الدولار - بيع</label><input class="t" id="e_us" inputmode="decimal"></div></div>
+<div class="g2"><div><label>السعودي - شراء</label><input class="t" id="e_sb" inputmode="decimal"></div><div><label>السعودي - بيع</label><input class="t" id="e_ss" inputmode="decimal"></div></div>
+<div class="hint" style="margin-top:10px">سعر الشراء: الصراف يشتري منك. سعر البيع: الصراف يبيع لك. إذا تركت "بيع" فارغاً يُستخدم سعر الشراء. إذا تركت السعودي فارغاً يُحسب من الدولار على 3.75. السعر يُحفظ في جوالك فقط.</div>
+<div class="alert r" id="eerr" style="display:none"></div>
+<div class="row"><button class="btn pri" id="esave">حفظ</button><button class="btn" id="ecancel">إلغاء</button><button class="btn warn" id="edel" style="display:none;margin-inline-start:auto"></button></div>
+</div></div>
+<script src="data.js" onerror="void 0"></script><script src="imgs.js" onerror="void 0"></script><script>
 "use strict";
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function lj(k,d){try{var v=JSON.parse(ls(k));return v==null?d:v}catch(e){return d}}
+var IC={
+coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6v2M12 16v2"/>',
+phones:'<rect x="2.5" y="5" width="8" height="14" rx="2"/><rect x="13.5" y="5" width="8" height="14" rx="2"/><path d="M5.5 16h2M16.5 16h2"/>',
+book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19V5.5M9 8h7M9 12h5"/>',
+refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+choose:'<rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M9.5 6h5M10 18.5h4"/><circle cx="12" cy="12" r="3"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 3.5-4"/>',
+battery:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21.5 10.5v3M7 12h6"/>',
+pin:'<path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+};
+function ic(n,s,w){s=s||24;return'<svg class="ico" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
+document.querySelectorAll("[data-ic]").forEach(function(e){e.innerHTML=ic(e.dataset.ic)});
+$("calcT").innerHTML=ic("coin",20)+"حاسبة العملات";$("allT").innerHTML=ic("pin",20)+"أسعار كل المناطق";$("cmpT").innerHTML=ic("phones",20)+"قارن جوالين";$("gdT").innerHTML=ic("book",20)+"أدلة بالعربي";
 
 /* tabs */
 function go(t){
+  if($("sheet").classList.contains("on"))closeSheet();
   document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==="s-"+t)});
   document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
   window.scrollTo(0,0);
@@ -153,61 +250,200 @@ function go(t){
 }
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
 
-/* ===== 1 currency ===== */
-var SAR_PEG=3.75, FALLBACK=1550;
-var RATE=FALLBACK, last="usd";
-function num(s){s=String(s||"").replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٬,\s]/g,"").replace("٫",".");var n=parseFloat(s);return isFinite(n)&&n>=0?n:NaN}
+/* ===== regions & rates ===== */
+var STALE_MS=72*3600*1000, REFRESH_MS=3*3600*1000, PEG=3.75;
+var SRCMAP={aden:"aden",sanaa:"sanaa"};
+var BASE=[{id:"aden",n:"عدن"},{id:"sanaa",n:"صنعاء"},{id:"taiz",n:"تعز"},{id:"hadramout",n:"حضرموت"},{id:"marib",n:"مأرب"},{id:"hodeidah",n:"الحديدة"},{id:"ibb",n:"إب"}];
+var custom=lj("v3_custom",[]);
+var manual=lj("v3_manual",{});
+var api=lj("v3_api",null);
+var sel=ls("v3_sel")||"aden", mode=ls("v3_mode")||"sell", last="usd";
+function regions(){return BASE.concat(custom)}
+function rname(id){var r=regions();for(var i=0;i<r.length;i++)if(r[i].id===id)return r[i].n;return id}
+function numv(s){s=String(s==null?"":s).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٬,\s]/g,"").replace("٫",".");var n=parseFloat(s);return isFinite(n)&&n>0?n:NaN}
 function fmt(n){if(!isFinite(n))return"";var a=Math.abs(n);var d=a>=100?0:a>=1?2:4;return Number(n.toFixed(d)).toString()}
+function big(n){return Math.round(n).toLocaleString("en")}
+function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return"الآن";if(m<60)return"قبل "+m+" دقيقة";var h=Math.round(m/60);if(h<48)return"قبل "+h+" ساعة";return"قبل "+Math.round(h/24)+" يوم"}
+function dstr(ts){try{return new Date(ts).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}catch(e){return new Date(ts).toDateString()}}
+function tstr(ts){try{return new Date(ts).toLocaleString("ar-u-nu-latn",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return new Date(ts).toString()}}
+function get(id){
+  var m=manual[id];
+  if(m&&m.ub>0)return{kind:"man",ub:m.ub,us:m.us||m.ub,sb:m.sb||null,ss:m.ss||m.sb||null,ts:m.ts};
+  var k=SRCMAP[id];
+  if(k&&api&&api.data&&api.data[k]){var d=api.data[k],ts=Date.parse(d.updatedAt);
+    return{kind:(isFinite(ts)&&Date.now()-ts<STALE_MS)?"api":"old",ub:d.ub,us:d.us,sb:d.sb,ss:d.ss,ts:ts}}
+  return{kind:"none"};
+}
+function rates(id){
+  var g=get(id);if(g.kind==="none")return null;
+  var sellMode=mode==="sell";
+  var usd=sellMode?g.ub:g.us,sar=sellMode?g.sb:g.ss,derived=false;
+  if(!(sar>0)){sar=usd/PEG;derived=true}
+  return{usd:usd,sar:sar,derived:derived,g:g};
+}
+function badge(g){return g.kind==="api"?'<span class="badge api">من المصدر</span>':g.kind==="old"?'<span class="badge old">قديم</span>':g.kind==="man"?'<span class="badge man">يدوي</span>':'<span class="badge none">لا يوجد مصدر</span>'}
+function dot(g){return g.kind==="api"?"api":g.kind==="old"?"old":g.kind==="man"?"man":""}
+
+function drawRegs(){
+  var h="";regions().forEach(function(r){var g=get(r.id);h+='<button class="reg'+(r.id===sel?" on":"")+'" data-r="'+r.id+'"><i class="'+dot(g)+'"></i>'+esc(r.n)+'</button>'});
+  h+='<button class="reg" data-r="__add">'+ic("plus",15,2.5)+' منطقة</button>';
+  $("regs").innerHTML=h;
+  var on=$("regs").querySelector(".on");if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
+}
+$("regs").onclick=function(e){var b=e.target.closest(".reg");if(!b)return;var r=b.dataset.r;if(r==="__add"){openEdit(null);return}sel=r;ls("v3_sel",sel);renderAll()};
+
+var shown=0;
+function countTo(el,to){
+  var from=shown||to;shown=to;var t0=Date.now(),dur=550;
+  (function step(){var p=Math.min(1,(Date.now()-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})();
+}
+function drawHero(){
+  var r=rates(sel),g=get(sel),name=rname(sel);
+  var h='<div class="hero"><div class="top"><span class="rn">'+ic("pin",16)+" "+esc(name)+'</span>'+badge(g)+'</div>';
+  if(!r){h+='<div class="big">لا يوجد سعر لهذه المنطقة</div><div class="num" style="font-size:30px">—</div><div class="big" style="margin-top:6px">أدخل السعر يدوياً من زر "إدخال السعر" بالأسفل.</div></div>';$("hero").innerHTML=h;shown=0;return}
+  h+='<div class="big">1 دولار =</div><div class="num"><span id="heroNum">'+fmt(r.usd)+'</span><small>ريال يمني</small></div>';
+  h+='<div class="pills"><span class="pill">1 ريال سعودي = <b>'+fmt(r.sar)+'</b>'+(r.derived?" (محسوب)":"")+'</span>';
+  if(g.us&&g.ub&&g.us!==g.ub)h+='<span class="pill">دولار: شراء <b>'+fmt(g.ub)+'</b> / بيع <b>'+fmt(g.us)+'</b></span>';
+  h+='</div>';
+  if(g.kind==="old")h+='<div class="big" style="margin-top:10px;font-size:12px;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px">آخر تحديث للمصدر: '+dstr(g.ts)+' ('+ago(g.ts)+')، فالسعر قديم</div>';
+  h+='<div class="mode"><button data-m="sell" class="'+(mode==="sell"?"on":"")+'">أبيع (سعر الشراء)</button><button data-m="buy" class="'+(mode==="buy"?"on":"")+'">أشتري (سعر البيع)</button></div></div>';
+  $("hero").innerHTML=h;countTo($("heroNum"),r.usd);
+}
+$("hero").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;ls("v3_mode",mode);renderAll()};
+
+function srcLine(){return'<div class="src">المصدر: أسعار اليمن - yemenrates.com (عدن وصنعاء فقط)</div>'}
+function drawRegCard(){
+  var g=get(sel),name=rname(sel),h='';
+  h+='<h2>'+ic("pin",20)+"سعر "+esc(name)+'</h2>';
+  if(g.kind==="api")h+='<div class="status ok">سعر من المصدر • تحديث المصدر: '+dstr(g.ts)+' ('+ago(g.ts)+')</div>'+srcLine();
+  else if(g.kind==="old")h+='<div class="alert a"><b>هذا السعر قديم.</b> آخر تحديث للمصدر كان '+dstr(g.ts)+' ('+ago(g.ts)+'). قد لا يعكس سوق اليوم، فراجع الصراف أو أدخل السعر يدوياً.</div>'+srcLine();
+  else if(g.kind==="man"){h+='<div class="status" style="color:#C9D3FF">سعر أدخلته أنت يدوياً • '+tstr(g.ts)+'</div>';
+    if(SRCMAP[sel]){var d=api&&api.data&&api.data[SRCMAP[sel]];h+='<div class="src">'+(d?"سعر المصدر حالياً: دولار "+fmt(d.ub)+" / "+fmt(d.us)+" (تحديث المصدر "+dstr(Date.parse(d.updatedAt))+")":"لا توجد نسخة من المصدر محفوظة")+'</div>'+srcLine()}}
+  else h+='<div class="alert i">لا يوجد مصدر لأسعار '+esc(name)+' في الخدمة المستخدمة (المتوفر عدن وصنعاء فقط). لم نخمّن سعراً. أدخل السعر يدوياً وسيُحفظ في جوالك مع وقته.</div>';
+  h+='<div class="status" id="fstat"></div>';
+  h+='<div class="row">';
+  if(SRCMAP[sel])h+='<button class="btn pri" id="bref">'+ic("refresh",16)+' تحديث من المصدر</button>';
+  h+='<button class="btn" id="bedit">'+ic("edit",16)+(g.kind==="none"?" إدخال السعر":" تعديل يدوي")+'</button>';
+  if(g.kind==="man"&&SRCMAP[sel])h+='<button class="btn warn" id="bback">رجوع لسعر المصدر</button>';
+  if(g.kind==="man"&&!SRCMAP[sel]&&!BASE.some(function(b){return b.id===sel}))h+='';
+  h+='</div>';
+  $("regcard").innerHTML=h;
+  if($("bref"))$("bref").onclick=function(){fetchSource(true)};
+  $("bedit").onclick=function(){openEdit(sel)};
+  if($("bback"))$("bback").onclick=function(){delete manual[sel];ls("v3_manual",JSON.stringify(manual));renderAll()};
+  fstat();
+}
+var fmsg="";
+function fstat(){var el=$("fstat");if(!el||!SRCMAP[sel])return;
+  if(fmsg){el.className="status "+(fmsg.cls||"");el.textContent=fmsg.t;return}
+  el.className="status";el.style.color="#8F99CC";el.textContent=api&&api.fetchedAt?"آخر جلب من المصدر: "+ago(api.fetchedAt)+" • يتحدث تلقائياً كل 3 ساعات أثناء فتح التطبيق":"لم يتم الجلب بعد"}
+function drawList(){
+  var h="";regions().forEach(function(r){var g=get(r.id),x=g.kind==="none"?null:g;
+    h+='<div class="lrow" data-r="'+r.id+'"><div class="nm">'+esc(r.n)+'<small>'+(x?(g.kind==="man"?"يدوي • "+tstr(g.ts):(g.kind==="old"?"قديم • "+dstr(g.ts):"المصدر • "+dstr(g.ts))):"لا يوجد مصدر")+'</small></div>';
+    if(x){h+='<div class="vals">USD <b>'+fmt(x.ub)+'</b> / <b>'+fmt(x.us)+'</b>'+(x.sb?'<br>SAR <b>'+fmt(x.sb)+'</b> / <b>'+fmt(x.ss||x.sb)+'</b>':'')+'</div>'}
+    h+=badge(g)+'</div>'});
+  $("reglist").innerHTML=h+'<div class="note">الأرقام: شراء / بيع. المصدر: أسعار اليمن - yemenrates.com. الأسعار استرشادية وقد تختلف عن الصراف.</div>';
+}
+$("reglist").onclick=function(e){var r=e.target.closest(".lrow");if(!r)return;sel=r.dataset.r;ls("v3_sel",sel);renderAll();window.scrollTo(0,0)};
+
+/* calculator */
+var R=null;
 function calc(from){
-  last=from;var v=num($(from).value);
+  last=from;if(!R)return;var v=numv($(from).value);
   if(isNaN(v)){["yer","sar","usd"].forEach(function(k){if(k!==from)$(k).value=""});return}
-  var usd=from==="usd"?v:from==="sar"?v/SAR_PEG:v/RATE;
-  if(from!=="usd")$("usd").value=fmt(usd);
-  if(from!=="sar")$("sar").value=fmt(usd*SAR_PEG);
-  if(from!=="yer")$("yer").value=fmt(usd*RATE);
+  var yer=from==="yer"?v:from==="sar"?v*R.sar:v*R.usd;
+  if(from!=="yer")$("yer").value=fmt(yer);
+  if(from!=="sar")$("sar").value=fmt(yer/R.sar);
+  if(from!=="usd")$("usd").value=fmt(yer/R.usd);
 }
 ["yer","sar","usd"].forEach(function(k){$(k).addEventListener("input",function(){calc(k)})});
-function sarLine(){$("sarline").textContent="1 ريال سعودي ≈ "+fmt(RATE/SAR_PEG)+" ريال يمني"}
-$("rate").addEventListener("input",function(){var r=num($("rate").value);if(r>0){RATE=r;ls("rate",String(r));ls("rate_src","manual");ls("rate_ts",String(Date.now()));$("rstat").className="status warn";$("rstat").textContent="سعر أدخلته يدوياً";sarLine();calc(last)}});
-function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return"الآن";if(m<60)return"قبل "+m+" دقيقة";var h=Math.round(m/60);if(h<48)return"قبل "+h+" ساعة";return"قبل "+Math.round(h/24)+" يوم"}
-function showStored(prefix){
-  var src=ls("rate_src"),ts=+ls("rate_ts");
-  if(src==="live"){$("rstat").className="status warn";$("rstat").textContent=prefix+"آخر سعر حي محفوظ (عدن، yemenrates.com) "+ago(ts)}
-  else if(src==="manual"){$("rstat").className="status warn";$("rstat").textContent=prefix+"سعر أدخلته يدوياً "+ago(ts)}
-  else{$("rstat").className="status warn";$("rstat").textContent=prefix+"سعر تقريبي مخزّن ("+FALLBACK+") قد يكون قديماً"}
+function drawCalc(){
+  R=rates(sel);
+  ["yer","sar","usd"].forEach(function(k){$(k).disabled=!R});
+  $("calcH").textContent=R?"سعر "+rname(sel)+" • "+(mode==="sell"?"أنت تبيع (سعر الشراء)":"أنت تشتري (سعر البيع)")+". اكتب في أي خانة وتتحدث الباقي.":"لا يوجد سعر لهذه المنطقة. أدخل السعر يدوياً أولاً.";
+  if(R){if(!$(last).value)$("usd").value="1";calc(numv($(last).value)>0?last:"usd")}else["yer","sar","usd"].forEach(function(k){$(k).value=""});
 }
-function fetchRate(){
-  $("rstat").className="status";$("rstat").textContent="جاري جلب السعر الحي لعدن...";
-  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},9000);
-  fetch("https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/convert?from=USD&to=YER&amount=1&city=aden",ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
-    clearTimeout(to);var r=j&&j.success&&j.data&&Number(j.data.rate);
-    if(!(r>0))throw 0;
-    RATE=r;$("rate").value=fmt(r);ls("rate",String(r));ls("rate_src","live");ls("rate_ts",String(Date.now()));
-    $("rstat").className="status ok";$("rstat").textContent="سعر حي لعدن من yemenrates.com • "+new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
-    sarLine();calc(last);
-  }).catch(function(){clearTimeout(to);showStored("تعذّر التحديث (لا يوجد إنترنت؟). ")});
-}
-$("refresh").onclick=fetchRate;
-[10000,50000,100000,500000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n.toLocaleString("en")+" ريال يمني";c.onclick=function(){$("yer").value=n;calc("yer")};$("quick").appendChild(c)});
-[10,100,1000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n+" دولار";c.onclick=function(){$("usd").value=n;calc("usd")};$("quick").appendChild(c)});
-(function(){var r=parseFloat(ls("rate"));if(r>0)RATE=r;$("rate").value=fmt(RATE);$("usd").value="1";sarLine();calc("usd");showStored("")})();
+[10000,50000,100000,500000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n.toLocaleString("en")+" ريال يمني";c.onclick=function(){if(!R)return;$("yer").value=n;calc("yer")};$("quick").appendChild(c)});
+[10,100,1000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n+" دولار";c.onclick=function(){if(!R)return;$("usd").value=n;calc("usd")};$("quick").appendChild(c)});
 
-/* ===== 2 compare ===== */
+/* source fetch */
+var fetching=false;
+function parseLatest(j){
+  var out={};
+  if(!j||!j.success||!Array.isArray(j.data))return null;
+  j.data.forEach(function(c){
+    var u=null,s=null;(c.rates||[]).forEach(function(x){if(x.code==="USD")u=x;if(x.code==="SAR")s=x});
+    if(!c.city||!u||!(u.buy>0))return;
+    out[c.city]={updatedAt:c.updatedAt,ub:+u.buy,us:+u.sell>0?+u.sell:+u.buy,sb:s&&s.buy>0?+s.buy:null,ss:s&&(s.sell>0||s.buy>0)?+(s.sell>0?s.sell:s.buy):null};
+  });
+  return Object.keys(out).length?out:null;
+}
+function fetchSource(manualTap){
+  if(fetching)return;fetching=true;
+  fmsg={t:"جاري التحديث من المصدر...",cls:""};fstat();
+  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},12000);
+  fetch("https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/latest",ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
+    clearTimeout(to);var d=parseLatest(j);if(!d)throw 0;
+    api={fetchedAt:Date.now(),data:d};ls("v3_api",JSON.stringify(api));fetching=false;fmsg="";
+    var g=get(sel);
+    if(SRCMAP[sel]&&g.kind==="old")fmsg={t:"تم الجلب الآن، لكن المصدر نفسه لم يحدّث أسعاره منذ "+dstr(g.ts)+".",cls:"warn"};
+    else if(manualTap){fmsg={t:"تم التحديث الآن.",cls:"ok"};setTimeout(function(){fmsg="";fstat()},15000)}
+    renderAll();
+  }).catch(function(){clearTimeout(to);fetching=false;fmsg={t:"تعذّر الجلب (لا يوجد إنترنت؟). المعروض آخر نسخة محفوظة"+(api&&api.fetchedAt?" ("+ago(api.fetchedAt)+")":"")+".",cls:"warn"};fstat()});
+}
+function maybeRefresh(){if(!api||!api.fetchedAt||Date.now()-api.fetchedAt>REFRESH_MS)fetchSource(false)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)maybeRefresh()});
+setInterval(maybeRefresh,15*60000);
+
+/* manual editor */
+var editId=null;
+function openEdit(id){
+  editId=id;var isNew=id===null;
+  $("etitle").textContent=isNew?"إضافة منطقة":"سعر "+rname(id);
+  $("esub").textContent=isNew?"اكتب اسم المنطقة وأسعارها. تُحفظ في جوالك فقط.":"أدخل ما تعرفه من الصراف. سيُحفظ مع وقته ويُعرض على أنه يدوي.";
+  $("enamewrap").style.display=isNew?"block":"none";$("ename").value="";
+  var g=isNew?{kind:"none"}:get(id);
+  $("e_ub").value=g.kind!=="none"?fmt(g.ub):"";$("e_us").value=g.kind!=="none"&&g.us!==g.ub?fmt(g.us):"";
+  $("e_sb").value=g.kind!=="none"&&g.sb?fmt(g.sb):"";$("e_ss").value=g.kind!=="none"&&g.ss&&g.ss!==g.sb?fmt(g.ss):"";
+  $("eerr").style.display="none";
+  var isCustom=!isNew&&custom.some(function(c){return c.id===id});
+  var hasMan=!isNew&&manual[id];
+  $("edel").style.display=(isCustom||hasMan)?"inline-flex":"none";
+  $("edel").textContent=isCustom?"حذف المنطقة":"مسح التعديل";
+  $("emodal").classList.add("on");
+}
+function eerr(t){$("eerr").textContent=t;$("eerr").style.display="block"}
+$("ecancel").onclick=function(){$("emodal").classList.remove("on")};
+$("esave").onclick=function(){
+  var ub=numv($("e_ub").value),us=numv($("e_us").value),sb=numv($("e_sb").value),ss=numv($("e_ss").value),id=editId;
+  if(isNaN(ub)){eerr("اكتب سعر الدولار (شراء) كرقم.");return}
+  if(ub<50||ub>100000){eerr("سعر الدولار يبدو غير منطقي. تأكد من الرقم.");return}
+  if(!isNaN(us)&&us<ub){eerr("سعر البيع عادة أعلى من سعر الشراء. راجع الأرقام.");return}
+  if(id===null){var nm=$("ename").value.trim();if(!nm){eerr("اكتب اسم المنطقة.");return}
+    if(regions().some(function(r){return r.n===nm})){eerr("هذه المنطقة موجودة. اخترها من الأعلى وعدّل سعرها.");return}
+    id="c"+Date.now();custom.push({id:id,n:nm});ls("v3_custom",JSON.stringify(custom))}
+  manual[id]={ub:ub,us:isNaN(us)?ub:us,sb:isNaN(sb)?null:sb,ss:isNaN(ss)?(isNaN(sb)?null:sb):ss,ts:Date.now()};
+  ls("v3_manual",JSON.stringify(manual));sel=id;ls("v3_sel",sel);$("emodal").classList.remove("on");renderAll();
+};
+$("edel").onclick=function(){
+  var id=editId;
+  if(custom.some(function(c){return c.id===id})){custom=custom.filter(function(c){return c.id!==id});ls("v3_custom",JSON.stringify(custom));if(sel===id){sel="aden";ls("v3_sel",sel)}}
+  delete manual[id];ls("v3_manual",JSON.stringify(manual));$("emodal").classList.remove("on");renderAll();
+};
+function renderAll(){
+  if(!regions().some(function(r){return r.id===sel})){sel="aden"}
+  drawRegs();drawHero();drawCalc();drawRegCard();drawList();drawCmp();
+}
+
+/* ===== compare ===== */
 var CRIT=["الأداء والألعاب","البطارية","الكاميرا","الشاشة","برودة الجوال","قيمة مقابل سعر"];
+var CSH=["الأداء","البطارية","الكاميرا","الشاشة","البرودة","القيمة"];
+var CA=["#6D8CFF","#A06BFF"],CB=["#FBBF24","#F472B6"];
 var PH=[],IM={},SEL={a:-1,b:-1},slot="a";
 function clean(n){return String(n).replace(/\s*\(تقديري\)\s*/g," ").replace(/\s+/g," ").trim()}
-function prep(arr){
-  var out=[];
-  (arr||[]).forEach(function(p){
-    if(!p||typeof p.name!=="string"||!(p.usd>0)||!Array.isArray(p.scores)||p.scores.length!==6)return;
-    out.push(p);
-  });
-  return out;
-}
-function setPhones(j){var a=prep(j&&j.phones);if(a.length<2)return false;PH=a;
-  var sa=ls("cmp_a"),sb=ls("cmp_b");
-  SEL.a=idx(sa);SEL.b=idx(sb);drawPick();drawCmp();return true}
+function prep(arr){var out=[];(arr||[]).forEach(function(p){if(!p||typeof p.name!=="string"||!(p.usd>0)||!Array.isArray(p.scores)||p.scores.length!==6)return;out.push(p)});return out}
 function idx(name){if(!name)return-1;for(var i=0;i<PH.length;i++)if(clean(PH[i].name)===name)return i;return-1}
+function setPhones(j){var a=prep(j&&j.phones);if(a.length<2)return false;PH=a;SEL.a=idx(ls("cmp_a"));SEL.b=idx(ls("cmp_b"));drawPick();drawCmp();return true}
 function loadData(){
   if(window.PHONES_DATA)setPhones(window.PHONES_DATA);
   if(window.IMGS_DATA){IM=window.IMGS_DATA;drawPick();drawCmp()}
@@ -215,33 +451,33 @@ function loadData(){
   fetch(base+"phones.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(setPhones).catch(function(){});
   fetch(base+"images.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)if(typeof j[k]==="string"&&j[k].indexOf("data:image/jpeg;base64,")===0)IM[k]=j[k];drawPick();drawCmp()}).catch(function(){});
 }
-function art(p){
+function art(p,c){
   if(p&&p.img&&IM[p.img])return'<img src="'+IM[p.img]+'" alt="">';
-  return'<div class="ph"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#7C8CE0" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></svg></div>';
+  var id="pg"+Math.random().toString(36).slice(2,7);
+  return'<div class="phart"><svg viewBox="0 0 64 80" width="56" height="70"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect x="8" y="2" width="48" height="76" rx="9" fill="#10173D" stroke="url(#'+id+')" stroke-width="3"/><rect x="13" y="9" width="38" height="58" rx="4" fill="url(#'+id+')" opacity=".85"/><circle cx="32" cy="72" r="2.5" fill="url(#'+id+')"/></svg></div>';
 }
 function drawPick(){
-  ["a","b"].forEach(function(s){
-    var el=$("p"+s),i=SEL[s];
-    if(i<0||!PH[i]){el.className="pick";el.innerHTML='<div class="plus">+</div><div class="pn">اختر الجوال '+(s==="a"?"الأول":"الثاني")+'</div>'}
-    else{var p=PH[i];el.className="pick has";el.innerHTML=art(p)+'<div class="pn">'+esc(clean(p.name))+'</div><span class="hint">تغيير</span>'}
-  });
+  [["a",CA],["b",CB]].forEach(function(x){var s=x[0],c=x[1],el=$("p"+s),i=SEL[s];
+    if(i<0||!PH[i]){el.className="pick";el.style.removeProperty("--c1");el.innerHTML='<div class="plus">'+ic("plus",22)+'</div><div class="pn">اختر الجوال '+(s==="a"?"الأول":"الثاني")+'</div>'}
+    else{var p=PH[i];el.className="pick has";el.style.setProperty("--c1",c[0]);el.style.setProperty("--c2",c[1]);el.innerHTML=art(p,c)+'<div class="pn">'+esc(clean(p.name))+'</div><span class="hint">تغيير</span>'}});
 }
 $("pa").onclick=function(){openPick("a")};$("pb").onclick=function(){openPick("b")};
-function openPick(s){
-  if(!PH.length){alert("جاري تحميل القائمة...");return}
-  slot=s;$("q").value="";drawList("");$("modal").classList.add("on");setTimeout(function(){$("q").focus()},50)
-}
-function drawList(q){
-  q=q.trim().toLowerCase();var h="",n=0;
-  for(var i=0;i<PH.length&&n<80;i++){var nm=clean(PH[i].name);if(q&&nm.toLowerCase().indexOf(q)<0)continue;n++;
-    h+='<div class="it" data-i="'+i+'"><span>'+esc(nm)+'</span><small>~$'+PH[i].usd+'</small></div>'}
-  $("plist").innerHTML=h||'<div class="hint" style="padding:20px;text-align:center">ما لقيت جوال بهذا الاسم</div>';
-}
-$("q").addEventListener("input",function(){drawList($("q").value)});
+function openPick(s){if(!PH.length){alert("جاري تحميل القائمة...");return}slot=s;$("q").value="";drawPL("");$("modal").classList.add("on");setTimeout(function(){$("q").focus()},60)}
+function drawPL(q){q=q.trim().toLowerCase();var h="",n=0;
+  for(var i=0;i<PH.length&&n<80;i++){var nm=clean(PH[i].name);if(q&&nm.toLowerCase().indexOf(q)<0)continue;n++;h+='<div class="it" data-i="'+i+'"><span>'+esc(nm)+'</span><small>~$'+PH[i].usd+'</small></div>'}
+  $("plist").innerHTML=h||'<div class="hint" style="padding:20px;text-align:center">ما لقيت جوال بهذا الاسم</div>'}
+$("q").addEventListener("input",function(){drawPL($("q").value)});
 $("plist").onclick=function(e){var t=e.target.closest(".it");if(!t)return;var i=+t.dataset.i;SEL[slot]=i;ls("cmp_"+slot,clean(PH[i].name));$("modal").classList.remove("on");drawPick();drawCmp()};
 $("mclose").onclick=function(){$("modal").classList.remove("on")};
-function big(n){return Math.round(n).toLocaleString("en")}
 function stars(n){n=Math.max(0,Math.min(5,Math.round(n)||0));return"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function radar(A,B){
+  var S=300,c=S/2,Rr=96,h='<svg class="radar" viewBox="0 0 '+S+' '+S+'" width="300" height="300">';
+  function pt(i,v){var a=(-90+i*60)*Math.PI/180;return[c+Math.cos(a)*Rr*v/10,c+Math.sin(a)*Rr*v/10]}
+  [2,4,6,8,10].forEach(function(l){var p=[];for(var i=0;i<6;i++)p.push(pt(i,l).join(","));h+='<polygon points="'+p.join(" ")+'" fill="'+(l===10?"rgba(109,140,255,.06)":"none")+'" stroke="rgba(143,153,204,.28)" stroke-width="1"/>'});
+  for(var i=0;i<6;i++){var e=pt(i,10);h+='<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="rgba(143,153,204,.25)"/>';var lp=pt(i,12.6);h+='<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B6C2FF">'+CSH[i]+'</text>'}
+  function poly(P,col,id){var p=[];for(var i=0;i<6;i++)p.push(pt(i,+P.scores[i]||0).join(","));return'<polygon points="'+p.join(" ")+'" fill="'+col+'" fill-opacity=".28" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round"/>'+p.map(function(q){var xy=q.split(",");return'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="3.2" fill="'+col+'"/>'}).join("")}
+  h+=poly(A,CA[0])+poly(B,CB[0])+'</svg>';return h;
+}
 function drawCmp(){
   var out=$("cmpout");
   if(SEL.a<0||SEL.b<0||!PH[SEL.a]||!PH[SEL.b]){out.innerHTML="";return}
@@ -249,78 +485,87 @@ function drawCmp(){
   if(SEL.a===SEL.b){out.innerHTML='<div class="card hint">اخترت نفس الجوال مرتين. اختر جوالاً مختلفاً للمقارنة.</div>';return}
   var wa=0,wb=0,rows="";
   function cls(x,y,hi){if(x==null||y==null||x===y)return["",""];var a=hi?x>y:x<y;if(a)wa++;else wb++;return a?["win",""]:["","win"]}
-  function row(k,va,vb,c,extraA,extraB){rows+='<tr><td class="v '+c[0]+'">'+va+(extraA||"")+'</td><td class="k">'+k+'</td><td class="v '+c[1]+'">'+vb+(extraB||"")+'</td></tr>'}
+  function row(k,va,vb,c){rows+='<tr><td class="v '+c[0]+'">'+va+'</td><td class="k">'+k+'</td><td class="v '+c[1]+'">'+vb+'</td></tr>'}
   function est(p){return p.verified?"":' <span class="tag">تقديري</span>'}
+  var rr=rates(sel),rate=rr?rr.usd:0,rl=rr?"بسعر "+rname(sel):"";
+  function ysub(p){return rr?"<small>"+big(p.usd*rate)+" ر.ي "+rl+"</small>":"<small>اختر منطقة لها سعر في تبويب العملات</small>"}
   var c=cls(A.usd,B.usd,false);
-  row("السعر التقريبي","$"+A.usd+"<small>"+big(A.usd*RATE)+" ر.ي</small>","$"+B.usd+"<small>"+big(B.usd*RATE)+" ر.ي</small>",c);
-  c=cls(+A.year||null,+B.year||null,true);
-  row("سنة الإصدار",A.year||"؟",B.year||"؟",c);
+  row("السعر التقريبي","$"+A.usd+ysub(A),"$"+B.usd+ysub(B),c);
+  c=cls(+A.year||null,+B.year||null,true);row("سنة الإصدار",A.year||"؟",B.year||"؟",c);
   row("المعالج",esc(clean(A.chip||"؟"))+est(A),esc(clean(B.chip||"؟"))+est(B),["",""]);
   row("الكاميرا",esc(clean(A.cam||"؟"))+est(A),esc(clean(B.cam||"؟"))+est(B),["",""]);
   row("5G",A.g5?"نعم":"لا",B.g5?"نعم":"لا",cls(A.g5?1:0,B.g5?1:0,true));
   row("NFC",A.nfc?"نعم":"لا",B.nfc?"نعم":"لا",["",""]);
-  CRIT.forEach(function(k,i){var x=+A.scores[i],y=+B.scores[i];var c=cls(x,y,true);
-    row(k,x+"/10"+'<div class="bar"><i style="width:'+x*10+'%"></i></div>',y+"/10"+'<div class="bar"><i style="width:'+y*10+'%"></i></div>',c)});
+  CRIT.forEach(function(k,i){var x=+A.scores[i],y=+B.scores[i];var c=cls(x,y,true);row(k,x+"/10"+'<div class="bar"><i style="width:'+x*10+'%"></i></div>',y+"/10"+'<div class="bar"><i style="width:'+y*10+'%"></i></div>',c)});
   c=cls(+A.stars||null,+B.stars||null,true);
   row("التقييم العام",'<span style="color:#FBBF24">'+stars(A.stars)+'</span>','<span style="color:#FBBF24">'+stars(B.stars)+'</span>',c);
   row("الخلاصة (رأي)",esc(A.verdict||"؟"),esc(B.verdict||"؟"),["",""]);
   var sum=wa===wb?"متعادلان في النقاط":"الأقوى في عدد النقاط: "+esc(clean(wa>wb?A.name:B.name))+" ("+Math.max(wa,wb)+" مقابل "+Math.min(wa,wb)+")";
-  var h='<div class="card"><div class="sum">'+sum+'</div><table>'+rows+'</table>';
-  [A,B].forEach(function(p){
-    var parts=[];
+  var h='<div class="card"><h2>'+ic("phones",20)+'الرادار</h2><div class="hint" style="text-align:center">كلما كبرت المساحة كان الجوال أقوى (رأي، من 10)</div>'+radar(A,B)+'<div class="legend"><span><i style="background:'+CA[0]+'"></i>'+esc(clean(A.name))+'</span><span><i style="background:'+CB[0]+'"></i>'+esc(clean(B.name))+'</span></div></div>';
+  h+='<div class="card"><div class="sum">'+sum+'</div><table>'+rows+'</table>';
+  [A,B].forEach(function(p){var parts=[];
     if(p.pros)parts.push("+ "+esc(p.pros.split("|").join("، ")));
     if(p.cons)parts.push("− "+esc(p.cons.split("|").join("، ")));
     if(parts.length)h+='<div class="hint" style="margin-top:8px"><b style="color:#C9D3FF">'+esc(clean(p.name))+':</b> '+parts.join("<br>")+'</div>';
-    if(p.img&&IM[p.img]&&p.credit)h+='<div class="note">📷 '+esc(p.credit)+'</div>';
-  });
-  h+='<div class="note">الأسعار تقريبية بالدولار وتتغير حسب السوق والتاريخ. الدرجات والخلاصة رأي مبني على مراجعات عامة وليست اختبارات مخبرية. أي معلومة عليها "تقديري" لم يتم التحقق منها من المصدر الرسمي، فراجع المواصفات قبل الشراء. التحويل للريال اليمني بسعر الصرف في تبويب العملات.</div></div>';
+    if(p.img&&IM[p.img]&&p.credit)h+='<div class="note">صورة: '+esc(p.credit)+'</div>'});
+  h+='<div class="note">الأسعار تقريبية بالدولار وتتغير حسب السوق والتاريخ. الدرجات والخلاصة رأي مبني على مراجعات عامة وليست اختبارات مخبرية. أي معلومة عليها "تقديري" لم يتم التحقق منها من المصدر الرسمي، فراجع المواصفات قبل الشراء. تحويل الريال اليمني يتبع المنطقة المختارة في تبويب العملات.</div></div>';
   out.innerHTML=h;
 }
 
-/* ===== 4 guides ===== */
+/* ===== guides ===== */
 var G=[
-{ic:"📱",t:"كيف تختار جوال",b:
- '<h3>1) حدّد ميزانيتك أولاً</h3><p>اكتب أعلى مبلغ تدفعه، ثم قارن الجوالات داخل هذا المبلغ فقط. لا تنجرّ لجوال أغلى بكثير بسبب العرض.</p>'+
- '<h3>2) المعالج</h3><ul><li>للألعاب الثقيلة: معالج قوي من فئة Snapdragon 7 / 8 أو Dimensity 7000 / 8000 وما فوق.</li><li>للاستخدام العادي (واتساب، يوتيوب، تصفح): المعالجات المتوسطة تكفي.</li><li>اسم المعالج أهم من عدد الأنوية أو الجيجاهرتز.</li></ul>'+
- '<h3>3) الرام والتخزين</h3><ul><li>رام 6 إلى 8 جيجا مناسبة لمعظم الناس اليوم.</li><li>التخزين: 128 جيجا كحد أدنى، ويفضّل أن يكون من نوع UFS لأنه أسرع من eMMC.</li><li>تأكد هل فيه خانة ذاكرة خارجية أم لا.</li></ul>'+
- '<h3>4) البطارية والشحن</h3><p>بطارية 5000 مللي أمبير أو أكثر تعطي يوماً كاملاً غالباً. الشحن السريع (33 واط أو أكثر) يوفر وقتاً كثيراً. تأكد أن الشاحن داخل العلبة.</p>'+
- '<h3>5) الشاشة</h3><p>AMOLED ألوانها أجمل من LCD. معدل التحديث 90 أو 120 هرتز يجعل الحركة أنعم. الحماية بالزجاج (Gorilla أو ما يماثله) مفيدة.</p>'+
- '<h3>6) الكاميرا</h3><p>عدد الميغابكسل لا يحدد الجودة. حجم الحساس والمعالجة والتثبيت (OIS) أهم. شاهد صوراً حقيقية ومراجعات قبل الحكم.</p>'+
- '<h3>7) التحديثات والدعم</h3><p>اسأل كم سنة تحديثات أندرويد وتحديثات الأمان. الشركات الكبيرة غالباً أطول دعماً.</p>'+
- '<h3>8) الشبكة</h3><p>إذا تحتاج 5G تأكد أن الجوال يدعمها وأن الخدمة متوفرة عندك فعلاً. تأكد أيضاً من دعم شريحتين (SIM) إذا تحتاجها.</p>'+
- '<h3>9) قبل الدفع</h3><ul><li>اطلب ضمان مكتوب أو واضح.</li><li>تأكد أن النسخة (الرام والتخزين واللون) هي نفسها التي طلبتها.</li><li>اشتر من محل معروف ومن أكثر من سعر للمقارنة.</li></ul>'},
-{ic:"🔐",t:"كيف تحمي حسابك",b:
- '<h3>1) كلمة سر قوية ومختلفة لكل حساب</h3><p>طويلة (12 حرفاً أو أكثر) ولا تتكرر بين حسابين. إذا تسرّبت كلمة سر في موقع واحد، ما تنكشف باقي حساباتك.</p>'+
- '<h3>2) مدير كلمات السر</h3><p>استخدم مدير كلمات سر موثوق (مثل المدمج في جوجل أو تطبيق معروف) بدل ما تحفظها في الملاحظات أو تعيد استخدامها.</p>'+
- '<h3>3) فعّل التحقق بخطوتين</h3><p>فعّله على جوجل، واتساب، فيسبوك، تيليجرام، وإنستجرام. الأفضل تطبيق مصادقة أو مفتاح أمان، والرسائل النصية أضعف منهما لكنها أفضل من لا شيء.</p>'+
- '<h3>4) لا تعطي أي أحد رمز التحقق</h3><p>أي شخص يطلب منك رمزاً وصلك على جوالك فهو يحاول سرقة حسابك، حتى لو كان صديقاً (قد يكون حسابه مسروقاً). اتصل به بطريقة أخرى وتأكد.</p>'+
- '<h3>5) احذر الروابط والرسائل المزيفة</h3><ul><li>لا تدخل بياناتك من رابط وصلك برسالة أو "جائزة" أو "حسابك موقوف".</li><li>افتح الموقع أو التطبيق الرسمي بنفسك.</li><li>انتبه للأخطاء الصغيرة في اسم الموقع.</li></ul>'+
- '<h3>6) احفظ رموز الاسترجاع</h3><p>احفظ رموز الاسترجاع (Backup codes) وبريد/رقم الاسترجاع في مكان آمن بعيداً عن الجوال.</p>'+
- '<h3>7) راجع الأجهزة المتصلة</h3><p>من إعدادات الحساب (واتساب: الأجهزة المرتبطة، جوجل: أمان الحساب) تأكد أنه ما في جهاز غريب وسجّل خروجه.</p>'+
- '<h3>8) حدّث الجوال والتطبيقات</h3><p>التحديثات تسد ثغرات. نزّل التطبيقات من المتاجر الرسمية قدر الإمكان وانتبه لصلاحيات التطبيق.</p>'+
- '<h3>9) واي فاي عام</h3><p>تجنب إدخال كلمات السر أو البيانات البنكية على شبكة عامة غير مؤمّنة.</p>'+
+{ic:"choose",c:["#3B5BFF","#7A3BFF"],t:"كيف تختار جوال",s:"من الميزانية إلى الدفع",tip:"ابدأ بالميزانية، ثم قارن 2 إلى 3 جوالات فقط داخلها بدل الغرق في عشرات الخيارات.",b:
+ '<h3>حدّد ميزانيتك أولاً</h3><p>اكتب أعلى مبلغ تدفعه، ثم قارن الجوالات داخل هذا المبلغ فقط. لا تنجرّ لجوال أغلى بكثير بسبب العرض.</p>'+
+ '<h3>المعالج</h3><ul><li>للألعاب الثقيلة: معالج قوي من فئة Snapdragon 7 / 8 أو Dimensity 7000 / 8000 وما فوق.</li><li>للاستخدام العادي (واتساب، يوتيوب، تصفح): المعالجات المتوسطة تكفي.</li><li>اسم المعالج أهم من عدد الأنوية أو الجيجاهرتز.</li></ul>'+
+ '<h3>الرام والتخزين</h3><ul><li>رام 6 إلى 8 جيجا مناسبة لمعظم الناس اليوم.</li><li>التخزين: 128 جيجا كحد أدنى، ويفضّل UFS لأنه أسرع من eMMC.</li><li>تأكد هل فيه خانة ذاكرة خارجية أم لا.</li></ul>'+
+ '<h3>البطارية والشحن</h3><p>بطارية 5000 مللي أمبير أو أكثر تعطي يوماً كاملاً غالباً. الشحن السريع (33 واط أو أكثر) يوفر وقتاً كثيراً. تأكد أن الشاحن داخل العلبة.</p>'+
+ '<h3>الشاشة</h3><p>AMOLED ألوانها أجمل من LCD. معدل التحديث 90 أو 120 هرتز يجعل الحركة أنعم. الحماية بالزجاج مفيدة.</p>'+
+ '<h3>الكاميرا</h3><p>عدد الميغابكسل لا يحدد الجودة. حجم الحساس والمعالجة والتثبيت (OIS) أهم. شاهد صوراً حقيقية ومراجعات قبل الحكم.</p>'+
+ '<h3>التحديثات والدعم</h3><p>اسأل كم سنة تحديثات أندرويد وتحديثات الأمان. الشركات الكبيرة غالباً أطول دعماً.</p>'+
+ '<h3>الشبكة</h3><p>إذا تحتاج 5G تأكد أن الجوال يدعمها وأن الخدمة متوفرة عندك فعلاً. تأكد أيضاً من دعم شريحتين (SIM) إذا تحتاجها.</p>'+
+ '<h3>قبل الدفع</h3><ul><li>اطلب ضمان مكتوب أو واضح.</li><li>تأكد أن النسخة (الرام والتخزين واللون) هي نفسها التي طلبتها.</li><li>اشتر من محل معروف وقارن أكثر من سعر.</li></ul>'},
+{ic:"shield",c:["#0EA5A4","#2563EB"],t:"كيف تحمي حسابك",s:"كلمات السر والتحقق بخطوتين",tip:"أهم خطوتين: كلمة سر مختلفة لكل حساب، وتفعيل التحقق بخطوتين.",b:
+ '<h3>كلمة سر قوية ومختلفة لكل حساب</h3><p>طويلة (12 حرفاً أو أكثر) ولا تتكرر بين حسابين. إذا تسرّبت كلمة سر في موقع واحد، ما تنكشف باقي حساباتك.</p>'+
+ '<h3>مدير كلمات السر</h3><p>استخدم مدير كلمات سر موثوق (مثل المدمج في جوجل أو تطبيق معروف) بدل ما تحفظها في الملاحظات أو تعيد استخدامها.</p>'+
+ '<h3>فعّل التحقق بخطوتين</h3><p>فعّله على جوجل، واتساب، فيسبوك، تيليجرام، وإنستجرام. الأفضل تطبيق مصادقة أو مفتاح أمان، والرسائل النصية أضعف منهما لكنها أفضل من لا شيء.</p>'+
+ '<h3>لا تعطي أي أحد رمز التحقق</h3><p>أي شخص يطلب منك رمزاً وصلك على جوالك فهو يحاول سرقة حسابك، حتى لو كان صديقاً (قد يكون حسابه مسروقاً). اتصل به بطريقة أخرى وتأكد.</p>'+
+ '<h3>احذر الروابط والرسائل المزيفة</h3><ul><li>لا تدخل بياناتك من رابط وصلك برسالة أو "جائزة" أو "حسابك موقوف".</li><li>افتح الموقع أو التطبيق الرسمي بنفسك.</li><li>انتبه للأخطاء الصغيرة في اسم الموقع.</li></ul>'+
+ '<h3>احفظ رموز الاسترجاع</h3><p>احفظ رموز الاسترجاع (Backup codes) وبريد أو رقم الاسترجاع في مكان آمن بعيداً عن الجوال.</p>'+
+ '<h3>راجع الأجهزة المتصلة</h3><p>من إعدادات الحساب (واتساب: الأجهزة المرتبطة، جوجل: أمان الحساب) تأكد أنه ما في جهاز غريب وسجّل خروجه.</p>'+
+ '<h3>حدّث الجوال والتطبيقات</h3><p>التحديثات تسد ثغرات. نزّل التطبيقات من المتاجر الرسمية قدر الإمكان وانتبه لصلاحيات التطبيق.</p>'+
+ '<h3>واي فاي عام</h3><p>تجنب إدخال كلمات السر أو البيانات البنكية على شبكة عامة غير مؤمّنة.</p>'+
  '<h3>إذا انسرق حسابك</h3><p>غيّر كلمة السر فوراً من جهاز موثوق، سجّل خروج كل الأجهزة، فعّل التحقق بخطوتين، وأخبر أصدقاءك أن لا يردوا على رسائل منه.</p>'},
-{ic:"🔎",t:"قبل شراء جوال مستعمل",b:
- '<h3>1) افحص الجسم والشاشة</h3><p>شاشة بدون خطوط أو بقع، ولمس سليم في كل الأطراف. افحص الأزرار والمنافذ والسماعات والميكروفون.</p>'+
- '<h3>2) تأكد من الـ IMEI</h3><p>اطلب الاتصال بـ *#06# وقارن الرقم بالرقم المكتوب على العلبة وفي إعدادات الجوال. تأكد أن الجوال غير مسجّل كمسروق قدر الإمكان.</p>'+
- '<h3>3) افحص حساب الشركة والقفل</h3><p>تأكد أنه ما عليه حساب جوجل أو سامسونج أو آيكلاود للمالك القديم (قفل التفعيل). قم بإعادة ضبط المصنع أمامك.</p>'+
- '<h3>4) البطارية</h3><p>شغّل شيئاً ثقيلاً لدقائق وشاهد هل تنزل بسرعة أو تسخن. في آيفون راجع صحة البطارية من الإعدادات.</p>'+
- '<h3>5) جرّب الكاميرات والشحن</h3><p>افتح كل الكاميرات (أمامية وخلفية)، وجرّب الشحن والسماعة والبصمة والواي فاي والبلوتوث.</p>'+
- '<h3>6) تأكد أن القطع أصلية</h3><p>بعض الجوالات المصلّحة تحمل شاشة أو بطارية غير أصلية. اسأل صراحة هل تم فتحه أو إصلاحه.</p>'+
- '<h3>7) السعر والوثيقة</h3><p>قارن السعر بسعر الجديد وبأمثاله المستعملة. اطلب فاتورة أو إثبات شراء، وإذا السعر أرخص من الطبيعي بكثير فاشك.</p>'},
-{ic:"🔋",t:"نصائح لإطالة عمر بطارية الجوال",b:
+{ic:"search",c:["#F59E0B","#EF4444"],t:"قبل شراء جوال مستعمل",s:"فحص سريع قبل الدفع",tip:"لا تدفع قبل ما تعمل إعادة ضبط المصنع أمامك وتتأكد أنه ما عليه حساب المالك القديم.",b:
+ '<h3>افحص الجسم والشاشة</h3><p>شاشة بدون خطوط أو بقع، ولمس سليم في كل الأطراف. افحص الأزرار والمنافذ والسماعات والميكروفون.</p>'+
+ '<h3>تأكد من الـ IMEI</h3><p>اتصل بـ *#06# وقارن الرقم بالرقم المكتوب على العلبة وفي إعدادات الجوال. تأكد أن الجوال غير مسجّل كمسروق قدر الإمكان.</p>'+
+ '<h3>افحص حساب الشركة والقفل</h3><p>تأكد أنه ما عليه حساب جوجل أو سامسونج أو آيكلاود للمالك القديم (قفل التفعيل). قم بإعادة ضبط المصنع أمامك.</p>'+
+ '<h3>البطارية</h3><p>شغّل شيئاً ثقيلاً لدقائق وشاهد هل تنزل بسرعة أو تسخن. في آيفون راجع صحة البطارية من الإعدادات.</p>'+
+ '<h3>جرّب الكاميرات والشحن</h3><p>افتح كل الكاميرات (أمامية وخلفية)، وجرّب الشحن والسماعة والبصمة والواي فاي والبلوتوث.</p>'+
+ '<h3>تأكد أن القطع أصلية</h3><p>بعض الجوالات المصلّحة تحمل شاشة أو بطارية غير أصلية. اسأل صراحة هل تم فتحه أو إصلاحه.</p>'+
+ '<h3>السعر والوثيقة</h3><p>قارن السعر بسعر الجديد وبأمثاله المستعملة. اطلب فاتورة أو إثبات شراء، وإذا السعر أرخص من الطبيعي بكثير فاشك.</p>'},
+{ic:"battery",c:["#10B981","#0EA5E9"],t:"إطالة عمر البطارية",s:"استخدام وشحن وحرارة",tip:"الحرارة العالية أكبر عدو للبطارية. لا تترك الجوال تحت الشمس أو في السيارة.",b:
  '<h3>الاستخدام اليومي</h3><ul><li>خفّض سطوع الشاشة أو اجعله تلقائياً، واختر مهلة إطفاء قصيرة.</li><li>أغلق الواي فاي والبلوتوث والموقع إذا ما تحتاجها.</li><li>راجع في إعدادات البطارية أي تطبيق يستهلك أكثر، وقيّد ما لا تحتاجه في الخلفية.</li></ul>'+
  '<h3>الشحن</h3><ul><li>استخدم الشاحن والكابل الأصلي أو من شركة موثوقة.</li><li>تجنب الحرارة العالية أثناء الشحن، وأخرج الجوال من الغطاء إذا سخن.</li><li>غالباً أفضل لعمر البطارية ألا تتركها تصل إلى صفر كثيراً، ولا تبقيها 100% لساعات طويلة.</li></ul>'+
  '<h3>الحرارة</h3><p>الحرارة العالية أكبر عدو للبطارية. لا تترك الجوال في السيارة تحت الشمس.</p>'+
  '<p class="note">ملاحظة: الأرقام والنصائح عامة وقد تختلف حسب الشركة والموديل.</p>'}
 ];
-(function(){var h="";G.forEach(function(g,i){h+='<details class="card guide"><summary><span class="ic">'+(i+1)+'</span>'+g.t+'</summary><div class="body">'+g.b+'</div></details>'});
- $("guides").innerHTML=h;
- var gd=document.querySelectorAll("details.guide");gd.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)gd.forEach(function(o){if(o!==d)o.open=false})})})})();
+function steps(b){var parts=b.split("<h3>").slice(1);return parts.map(function(p){var i=p.indexOf("</h3>");return{t:p.slice(0,i),h:p.slice(i+5)}})}
+(function(){var h="";G.forEach(function(g,i){var n=steps(g.b).length;
+  h+='<button class="gc" data-g="'+i+'" style="background:linear-gradient(145deg,'+g.c[0]+','+g.c[1]+')">'+ic(g.ic,38,1.7)+'<div><b>'+g.t+'</b><br><small>'+n+' نقاط • '+g.s+'</small></div></button>'});
+  $("gcards").innerHTML=h})();
+$("gcards").onclick=function(e){var b=e.target.closest(".gc");if(b)openSheet(+b.dataset.g)};
+function openSheet(i){
+  var g=G[i],st=steps(g.b),h='<div class="shead" style="background:linear-gradient(145deg,'+g.c[0]+','+g.c[1]+')">'+ic(g.ic,44,1.7)+'<h2>'+g.t+'</h2><p>'+g.s+' • نصائح عامة</p></div><div class="tip"><b>الخلاصة:</b> '+g.tip+'</div>';
+  st.forEach(function(s,k){h+='<div class="step"><div class="n">'+(k+1)+'</div><div><h3>'+s.t+'</h3>'+s.h+'</div></div>'});
+  h+='<div class="note">نصائح عامة من إعدادنا وليست من مصدر رسمي معين. تختلف التفاصيل حسب الجهاز والخدمة.</div>';
+  $("sin").innerHTML=h;$("sheet").classList.add("on");$("sheet").scrollTop=0;document.body.style.overflow="hidden";
+  try{history.pushState({sheet:1},"")}catch(e){}
+}
+function closeSheet(){$("sheet").classList.remove("on");document.body.style.overflow=""}
+$("sback").onclick=function(){if(history.state&&history.state.sheet)history.back();else closeSheet()};
+window.addEventListener("popstate",function(){if($("sheet").classList.contains("on"))closeSheet()});
 
 /* start */
-loadData();fetchRate();
+renderAll();loadData();maybeRefresh();
 (function(){var h=(location.hash||"").slice(1);if(h==="cmp"||h==="gd"||h==="cur")go(h)})();
-</script>
-</body>
-</html>
+</script></body></html>
