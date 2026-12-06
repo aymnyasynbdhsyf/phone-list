@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "updated": "2026-12-05",
  "phones": [
   {
@@ -252,7 +252,7 @@
    "verdict": "ننصح به",
    "likes": 77,
    "chip": "Dimensity 7300 Ultra",
-   "cam": "200MP Samsung HP3 (تقديري)"
+   "cam": "200MP Samsung HP3"
   },
   {
    "name": "POCO X7 Pro (تقديري)",
@@ -308,7 +308,7 @@
    "verdict": "خيار مقبول",
    "likes": 68,
    "chip": "Exynos 1580",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Google Pixel 9a (تقديري)",
@@ -336,7 +336,7 @@
    "verdict": "ننصح به",
    "likes": 72,
    "chip": "Google Tensor G4",
-   "cam": "48MP (تقديري)"
+   "cam": "48MP"
   },
   {
    "name": "Samsung Galaxy S25 (تقديري)",
@@ -535,7 +535,7 @@
    "verdict": "ننصح به",
    "likes": 72,
    "chip": "Snapdragon 7s Gen 3",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Redmi Note 14 Pro+ 5G (تقديري)",
@@ -563,7 +563,7 @@
    "verdict": "ننصح به",
    "likes": 80,
    "chip": "Snapdragon 7s Gen 3",
-   "cam": "200MP Samsung HP3 (تقديري)"
+   "cam": "200MP Samsung HP3"
   },
   {
    "name": "POCO F7 (تقديري)",
@@ -619,7 +619,7 @@
    "verdict": "ننصح به",
    "likes": 73,
    "chip": "Exynos 2400e",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "OnePlus 13 (تقديري)",
@@ -930,7 +930,7 @@
    "verdict": "ننصح به",
    "likes": 72,
    "chip": "Exynos 1480",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Samsung Galaxy A14 5G (تقديري)",
@@ -1017,7 +1017,7 @@
    "verdict": "ننصح به",
    "likes": 70,
    "chip": "Exynos 1380",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Samsung Galaxy A17 5G (تقديري)",
@@ -1044,7 +1044,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 62,
-   "chip": "Exynos 1330 (تقديري)",
+   "chip": "Exynos 1330",
    "cam": "50MP"
   },
   {
@@ -1331,7 +1331,7 @@
    "verdict": "ننصح به",
    "likes": 73,
    "chip": "Snapdragon 8 Elite",
-   "cam": "200MP (تقديري)"
+   "cam": "200MP"
   },
   {
    "name": "Samsung Galaxy Z Flip6 (تقديري)",
@@ -1362,7 +1362,7 @@
    "credit": "صورة: Mandy Harper، رخصة CC BY-SA 4.0، عبر ويكيميديا كومنز (三星Galaxy Z Flip6.png)",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E6%98%9FGalaxy_Z_Flip6.png",
    "chip": "Snapdragon 8 Gen 3",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Samsung Galaxy Z Fold6 (تقديري)",
@@ -1393,7 +1393,7 @@
    "credit": "صورة: Mandy Harper، رخصة CC BY-SA 4.0، عبر ويكيميديا كومنز (Samsung Galaxy Z Fold6.png)",
    "creditUrl": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Fold6.png",
    "chip": "Snapdragon 8 Gen 3",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Redmi 13C (تقديري)",
@@ -1476,7 +1476,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 57,
-   "chip": "Helio G81 Ultra (تقديري)",
+   "chip": "Helio G81 Ultra",
    "cam": "50MP"
   },
   {
@@ -1701,7 +1701,7 @@
    "verdict": "ننصح به",
    "likes": 72,
    "chip": "Dimensity 8300 Ultra",
-   "cam": "64MP (تقديري)"
+   "cam": "64MP"
   },
   {
    "name": "POCO X6 Pro (تقديري)",
@@ -1729,7 +1729,7 @@
    "verdict": "ننصح به",
    "likes": 77,
    "chip": "Dimensity 8300 Ultra",
-   "cam": "64MP (تقديري)"
+   "cam": "64MP"
   },
   {
    "name": "POCO X7 (تقديري)",
@@ -1841,7 +1841,7 @@
    "verdict": "ننصح به",
    "likes": 80,
    "chip": "Snapdragon 8 Gen 3",
-   "cam": "50MP Light Fusion 800 (تقديري)"
+   "cam": "50MP Light Fusion 800"
   },
   {
    "name": "POCO F7 Ultra (تقديري)",
@@ -1869,7 +1869,7 @@
    "verdict": "ننصح به",
    "likes": 83,
    "chip": "Snapdragon 8 Elite",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "POCO M6 (تقديري)",
@@ -2121,7 +2121,7 @@
    "verdict": "ننصح به",
    "likes": 77,
    "chip": "Dimensity 8400 Ultra",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Redmi A3 (تقديري)",
@@ -2575,7 +2575,7 @@
    "verdict": "ننصح به",
    "likes": 78,
    "chip": "Google Tensor G5",
-   "cam": "48MP (تقديري)"
+   "cam": "48MP"
   },
   {
    "name": "Google Pixel 10 Pro (تقديري)",
@@ -2603,7 +2603,7 @@
    "verdict": "ننصح به",
    "likes": 82,
    "chip": "Google Tensor G5",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Honor X8b (تقديري)",
@@ -2799,7 +2799,7 @@
    "verdict": "ننصح به",
    "likes": 80,
    "chip": "Snapdragon 8 Gen 3",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Realme C53 (تقديري)",
@@ -2855,7 +2855,7 @@
    "verdict": "خيار مقبول",
    "likes": 57,
    "chip": "Helio G88",
-   "cam": "64MP (تقديري)"
+   "cam": "64MP"
   },
   {
    "name": "Realme C65 (تقديري)",
@@ -2910,7 +2910,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 60,
-   "chip": "Helio G92 Max (تقديري)",
+   "chip": "Helio G92 Max",
    "cam": "50MP"
   },
   {
@@ -2995,7 +2995,7 @@
    "verdict": "خيار مقبول",
    "likes": 63,
    "chip": "Dimensity 6100+",
-   "cam": "108MP (تقديري)"
+   "cam": "108MP"
   },
   {
    "name": "Realme 12+ (تقديري)",
@@ -3387,7 +3387,7 @@
    "verdict": "خيار مقبول",
    "likes": 68,
    "chip": "Helio G99 Ultimate",
-   "cam": "50MP Sony IMX890 (تقديري)"
+   "cam": "50MP Sony IMX890"
   },
   {
    "name": "Tecno Camon 40 (تقديري)",
@@ -3414,7 +3414,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 68,
-   "chip": "Helio G100 (تقديري)",
+   "chip": "Helio G100",
    "cam": "50MP"
   },
   {
@@ -3583,7 +3583,7 @@
    "verdict": "ننصح به",
    "likes": 72,
    "chip": "Dimensity 7200 Pro",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Nothing Phone (3a) Pro (تقديري)",
@@ -3611,7 +3611,7 @@
    "verdict": "ننصح به",
    "likes": 73,
    "chip": "Snapdragon 7s Gen 3",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Nothing Phone (3) (تقديري)",
@@ -3639,7 +3639,7 @@
    "verdict": "ننصح به",
    "likes": 78,
    "chip": "Snapdragon 8s Gen 4",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Oppo A38 (تقديري)",
@@ -3722,7 +3722,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 55,
-   "chip": "Snapdragon 6s Gen 1 (تقديري)",
+   "chip": "Snapdragon 6s Gen 1",
    "cam": "50MP"
   },
   {
@@ -4171,7 +4171,7 @@
    "verdict": "خيار مقبول",
    "likes": 65,
    "chip": "Snapdragon 6 Gen 1",
-   "cam": "48MP (تقديري)"
+   "cam": "48MP"
   },
   {
    "name": "Asus Zenfone 11 Ultra (تقديري)",
@@ -4479,7 +4479,7 @@
    "verdict": "خيار مقبول",
    "likes": 67,
    "chip": "Exynos 1280",
-   "cam": "64MP (تقديري)"
+   "cam": "64MP"
   },
   {
    "name": "Samsung Galaxy A73 5G (تقديري)",
@@ -4507,7 +4507,7 @@
    "verdict": "خيار مقبول",
    "likes": 67,
    "chip": "Snapdragon 778G",
-   "cam": "108MP (تقديري)"
+   "cam": "108MP"
   },
   {
    "name": "Samsung Galaxy A04 (تقديري)",
@@ -4731,7 +4731,7 @@
    "verdict": "ننصح به",
    "likes": 77,
    "chip": "Snapdragon 8 Gen 2",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Samsung Galaxy M34 5G (تقديري)",
@@ -4787,7 +4787,7 @@
    "verdict": "ننصح به",
    "likes": 70,
    "chip": "Exynos 1380",
-   "cam": "108MP (تقديري)"
+   "cam": "108MP"
   },
   {
    "name": "Redmi Note 10 (تقديري)",
@@ -6037,7 +6037,7 @@
    "verdict": "ننصح به",
    "likes": 78,
    "chip": "Snapdragon 8 Gen 2",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Realme 9i (تقديري)",
@@ -6149,7 +6149,7 @@
    "verdict": "خيار مقبول",
    "likes": 68,
    "chip": "Dimensity 7050",
-   "cam": "100MP (تقديري)"
+   "cam": "100MP"
   },
   {
    "name": "Realme C35 (تقديري)",
@@ -6880,7 +6880,7 @@
    "verdict": "خيار مقبول",
    "likes": 67,
    "chip": "Dimensity 7050",
-   "cam": "64MP (تقديري)"
+   "cam": "64MP"
   },
   {
    "name": "Vivo Y22 (تقديري)",
@@ -6991,7 +6991,7 @@
    "stars": 3,
    "verdict": "خيار مقبول",
    "likes": 63,
-   "chip": "Snapdragon 4 Gen 1 (تقديري)",
+   "chip": "Snapdragon 4 Gen 1",
    "cam": "50MP"
   },
   {
@@ -7048,7 +7048,7 @@
    "verdict": "خيار مقبول",
    "likes": 68,
    "chip": "Snapdragon 778G",
-   "cam": "50MP Samsung GN5 (تقديري)"
+   "cam": "50MP Samsung GN5"
   },
   {
    "name": "Motorola Moto G13 (تقديري)",
@@ -7216,7 +7216,7 @@
    "verdict": "ننصح به",
    "likes": 70,
    "chip": "Dimensity 7030",
-   "cam": "50MP (تقديري)"
+   "cam": "50MP"
   },
   {
    "name": "Huawei nova 11i (تقديري)",
@@ -7300,7 +7300,7 @@
    "verdict": "خيار مقبول",
    "likes": 65,
    "chip": "Snapdragon 695",
-   "cam": "48MP (تقديري)"
+   "cam": "48MP"
   },
   {
    "name": "Nokia G42 5G (تقديري)",
@@ -7331,4 +7331,4 @@
    "cam": "50MP"
   }
  ]
-}
+  }
