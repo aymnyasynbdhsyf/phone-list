@@ -10,7 +10,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#1B2B66 0%,var(--bg) 55%),var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
-.app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+.app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:116px}
 header{padding:22px 18px 10px;display:flex;align-items:center;gap:14px}
 .logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 14px rgba(91,124,255,.45))}
 header h1{font-size:24px;line-height:1.2;background:linear-gradient(90deg,#7DA2FF,#C09BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -66,6 +66,7 @@ td.v small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
 .guide .body li{margin:4px 0}
 .note{color:var(--mut);font-size:11.5px;margin:10px 0}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(16,22,48,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav .cr{text-align:center;font-size:11px;color:#9FB2FF;font-weight:bold;padding-bottom:5px}
 nav .in{max-width:760px;margin:0 auto;display:flex;gap:6px}
 nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:7px 2px;border-radius:16px;font-family:inherit;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:1px}
 nav button .e{display:flex}
@@ -124,10 +125,10 @@ nav button.on{background:linear-gradient(180deg,rgba(91,124,255,.28),rgba(138,91
 <div id="guides"></div>
 </section>
 
-<div class="credit">تم تعديل هذا التطبيق بواسطة <b>الهكر أيمن / المبرمج أيمن</b><br>بدون إعلانات • الأسعار تقريبية وتقييمات الجوالات رأي وليست اختبارات</div>
+<div class="credit">بدون إعلانات • الأسعار تقريبية وتقييمات الجوالات رأي وليست اختبارات</div>
 </div>
 
-<nav><div class="in">
+<nav><div class="cr">تم تطوير هذا التطبيق بواسطة المبرمج أيمن</div><div class="in">
 <button data-t="cur" class="on"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.100 2-2.500 2c-1 0-1.900-.4-2.500-1.200M12 6v2M12 16v2"/></svg></span>العملات</button>
 <button data-t="cmp"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="8" height="14" rx="2"/><rect x="13.500" y="5" width="8" height="14" rx="2"/><path d="M5.500 16h2M16.500 16h2"/></svg></span>المقارنة</button>
 <button data-t="gd"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v16H6.500A2.500 2.500 0 0 0 4 21.500z"/><path d="M4 19V5.500M9 8h7M9 12h5"/></svg></span>الأدلة</button>
