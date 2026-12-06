@@ -167,6 +167,7 @@ nav button.on{color:#fff;background:linear-gradient(135deg,rgba(109,140,255,.55)
 
 <section id="s-cur" class="on">
 <div class="regs" id="regs"></div>
+<div id="banner"></div>
 <div id="hero"></div>
 <div class="card">
 <h2 id="calcT"></h2>
@@ -218,6 +219,7 @@ nav button.on{color:#fff;background:linear-gradient(135deg,rgba(109,140,255,.55)
 </div></div>
 <script src="data.js" onerror="void 0"></script><script src="imgs.js" onerror="void 0"></script><script>
 "use strict";
+window.addEventListener("error",function(e){try{var b=document.getElementById("banner");if(b&&!b.dataset.err){b.dataset.err=1;b.insertAdjacentHTML("beforeend",'<div class="alert r">حدث خطأ غير متوقع في التطبيق: '+String(e.message||"").slice(0,120).replace(/[<>&]/g,"")+'</div>')}}catch(x){}});
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -256,12 +258,17 @@ var SRCMAP={aden:"aden",sanaa:"sanaa"};
 var BASE=[{id:"aden",n:"عدن"},{id:"sanaa",n:"صنعاء"},{id:"taiz",n:"تعز"},{id:"hadramout",n:"حضرموت"},{id:"marib",n:"مأرب"},{id:"hodeidah",n:"الحديدة"},{id:"ibb",n:"إب"}];
 var custom=lj("v3_custom",[]);
 var manual=lj("v3_manual",{});
+var API_URL_DEFAULT="https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/latest";
+/* last known source values (source updatedAt 2026-09-08), bundled so the first run offline is never empty. Always labeled old. */
+var SNAP={aden:{updatedAt:"2026-09-08T13:50:02.713+00:00",ub:1550,us:1558,sb:409,ss:410},sanaa:{updatedAt:"2026-09-08T13:50:02.713+00:00",ub:533,us:535,sb:139.7,ss:140.1}};
 var api=lj("v3_api",null);
+if(!api||!api.data||!Object.keys(api.data).length)api={fetchedAt:0,snap:true,data:SNAP};
 var sel=ls("v3_sel")||"aden", mode=ls("v3_mode")||"sell", last="usd";
 function regions(){return BASE.concat(custom)}
 function rname(id){var r=regions();for(var i=0;i<r.length;i++)if(r[i].id===id)return r[i].n;return id}
 function numv(s){s=String(s==null?"":s).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٬,\s]/g,"").replace("٫",".");var n=parseFloat(s);return isFinite(n)&&n>0?n:NaN}
 function fmt(n){if(!isFinite(n))return"";var a=Math.abs(n);var d=a>=100?0:a>=1?2:4;return Number(n.toFixed(d)).toString()}
+function rf(n){return Number(Number(n).toFixed(2)).toString()}
 function big(n){return Math.round(n).toLocaleString("en")}
 function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return"الآن";if(m<60)return"قبل "+m+" دقيقة";var h=Math.round(m/60);if(h<48)return"قبل "+h+" ساعة";return"قبل "+Math.round(h/24)+" يوم"}
 function dstr(ts){try{return new Date(ts).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long",year:"numeric"})}catch(e){return new Date(ts).toDateString()}}
@@ -294,16 +301,17 @@ $("regs").onclick=function(e){var b=e.target.closest(".reg");if(!b)return;var r=
 
 var shown=0;
 function countTo(el,to){
+  setTimeout(function(){if(el&&el.isConnected)el.textContent=rf(to)},800);
   var from=shown||to;shown=to;var t0=Date.now(),dur=550;
-  (function step(){var p=Math.min(1,(Date.now()-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})();
+  (function step(){var p=Math.min(1,(Date.now()-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=rf(from+(to-from)*p);if(p<1)requestAnimationFrame(step)})();
 }
 function drawHero(){
   var r=rates(sel),g=get(sel),name=rname(sel);
   var h='<div class="hero"><div class="top"><span class="rn">'+ic("pin",16)+" "+esc(name)+'</span>'+badge(g)+'</div>';
   if(!r){h+='<div class="big">لا يوجد سعر لهذه المنطقة</div><div class="num" style="font-size:30px">—</div><div class="big" style="margin-top:6px">أدخل السعر يدوياً من زر "إدخال السعر" بالأسفل.</div></div>';$("hero").innerHTML=h;shown=0;return}
-  h+='<div class="big">1 دولار =</div><div class="num"><span id="heroNum">'+fmt(r.usd)+'</span><small>ريال يمني</small></div>';
-  h+='<div class="pills"><span class="pill">1 ريال سعودي = <b>'+fmt(r.sar)+'</b>'+(r.derived?" (محسوب)":"")+'</span>';
-  if(g.us&&g.ub&&g.us!==g.ub)h+='<span class="pill">دولار: شراء <b>'+fmt(g.ub)+'</b> / بيع <b>'+fmt(g.us)+'</b></span>';
+  h+='<div class="big">1 دولار =</div><div class="num"><span id="heroNum">'+rf(r.usd)+'</span><small>ريال يمني</small></div>';
+  h+='<div class="pills"><span class="pill">1 ريال سعودي = <b>'+rf(r.sar)+'</b>'+(r.derived?" (محسوب)":"")+'</span>';
+  if(g.us&&g.ub&&g.us!==g.ub)h+='<span class="pill">دولار: شراء <b>'+rf(g.ub)+'</b> / بيع <b>'+rf(g.us)+'</b></span>';
   h+='</div>';
   if(g.kind==="old")h+='<div class="big" style="margin-top:10px;font-size:12px;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px">آخر تحديث للمصدر: '+dstr(g.ts)+' ('+ago(g.ts)+')، فالسعر قديم</div>';
   h+='<div class="mode"><button data-m="sell" class="'+(mode==="sell"?"on":"")+'">أبيع (سعر الشراء)</button><button data-m="buy" class="'+(mode==="buy"?"on":"")+'">أشتري (سعر البيع)</button></div></div>';
@@ -316,9 +324,9 @@ function drawRegCard(){
   var g=get(sel),name=rname(sel),h='';
   h+='<h2>'+ic("pin",20)+"سعر "+esc(name)+'</h2>';
   if(g.kind==="api")h+='<div class="status ok">سعر من المصدر • تحديث المصدر: '+dstr(g.ts)+' ('+ago(g.ts)+')</div>'+srcLine();
-  else if(g.kind==="old")h+='<div class="alert a"><b>هذا السعر قديم.</b> آخر تحديث للمصدر كان '+dstr(g.ts)+' ('+ago(g.ts)+'). قد لا يعكس سوق اليوم، فراجع الصراف أو أدخل السعر يدوياً.</div>'+srcLine();
+  else if(g.kind==="old")h+='<div class="alert a"><b>هذا السعر قديم.</b> آخر تحديث للمصدر كان '+dstr(g.ts)+' ('+ago(g.ts)+'). قد لا يعكس سوق اليوم، فراجع الصراف أو أدخل السعر يدوياً.'+(api&&api.snap?'<br>هذه نسخة محفوظة داخل التطبيق، ولم يتم الجلب من الإنترنت بعد.':'')+'</div>'+srcLine();
   else if(g.kind==="man"){h+='<div class="status" style="color:#C9D3FF">سعر أدخلته أنت يدوياً • '+tstr(g.ts)+'</div>';
-    if(SRCMAP[sel]){var d=api&&api.data&&api.data[SRCMAP[sel]];h+='<div class="src">'+(d?"سعر المصدر حالياً: دولار "+fmt(d.ub)+" / "+fmt(d.us)+" (تحديث المصدر "+dstr(Date.parse(d.updatedAt))+")":"لا توجد نسخة من المصدر محفوظة")+'</div>'+srcLine()}}
+    if(SRCMAP[sel]){var d=api&&api.data&&api.data[SRCMAP[sel]];h+='<div class="src">'+(d?"سعر المصدر حالياً: دولار "+rf(d.ub)+" / "+rf(d.us)+" (تحديث المصدر "+dstr(Date.parse(d.updatedAt))+")":"لا توجد نسخة من المصدر محفوظة")+'</div>'+srcLine()}}
   else h+='<div class="alert i">لا يوجد مصدر لأسعار '+esc(name)+' في الخدمة المستخدمة (المتوفر عدن وصنعاء فقط). لم نخمّن سعراً. أدخل السعر يدوياً وسيُحفظ في جوالك مع وقته.</div>';
   h+='<div class="status" id="fstat"></div>';
   h+='<div class="row">';
@@ -334,13 +342,18 @@ function drawRegCard(){
   fstat();
 }
 var fmsg="";
-function fstat(){var el=$("fstat");if(!el||!SRCMAP[sel])return;
-  if(fmsg){el.className="status "+(fmsg.cls||"");el.textContent=fmsg.t;return}
-  el.className="status";el.style.color="#8F99CC";el.textContent=api&&api.fetchedAt?"آخر جلب من المصدر: "+ago(api.fetchedAt)+" • يتحدث تلقائياً كل 3 ساعات أثناء فتح التطبيق":"لم يتم الجلب بعد"}
+function fmsgHtml(m){return esc(m.t)+(m.d?'<div class="src" style="direction:ltr;text-align:left">'+esc(m.d)+'</div>':'')+(m.retry?' <button class="btn" data-retry="1" style="margin-top:6px">'+ic("refresh",15)+' إعادة المحاولة</button>':'')}
+function fstat(){
+  var b=$("banner");
+  if(b){if(fmsg&&fmsg.fail){b.innerHTML='<div class="alert '+(fmsg.off?"a":"r")+'">'+fmsgHtml(fmsg)+'</div>'}else b.innerHTML=""}
+  var el=$("fstat");if(!el||!SRCMAP[sel])return;
+  if(fmsg){el.className="status "+(fmsg.cls||"");el.innerHTML=fmsg.fail?"":esc(fmsg.t);return}
+  el.className="status";el.style.color="#8F99CC";el.textContent=api&&api.fetchedAt?"آخر جلب من المصدر: "+ago(api.fetchedAt)+" • يتحدث تلقائياً كل 3 ساعات أثناء فتح التطبيق":"لم يتم الجلب من الإنترنت بعد (المعروض نسخة محفوظة داخل التطبيق)"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-retry]");if(b)fetchSource(true)});
 function drawList(){
   var h="";regions().forEach(function(r){var g=get(r.id),x=g.kind==="none"?null:g;
     h+='<div class="lrow" data-r="'+r.id+'"><div class="nm">'+esc(r.n)+'<small>'+(x?(g.kind==="man"?"يدوي • "+tstr(g.ts):(g.kind==="old"?"قديم • "+dstr(g.ts):"المصدر • "+dstr(g.ts))):"لا يوجد مصدر")+'</small></div>';
-    if(x){h+='<div class="vals">USD <b>'+fmt(x.ub)+'</b> / <b>'+fmt(x.us)+'</b>'+(x.sb?'<br>SAR <b>'+fmt(x.sb)+'</b> / <b>'+fmt(x.ss||x.sb)+'</b>':'')+'</div>'}
+    if(x){h+='<div class="vals">USD <b>'+rf(x.ub)+'</b> / <b>'+rf(x.us)+'</b>'+(x.sb?'<br>SAR <b>'+rf(x.sb)+'</b> / <b>'+rf(x.ss||x.sb)+'</b>':'')+'</div>'}
     h+=badge(g)+'</div>'});
   $("reglist").innerHTML=h+'<div class="note">الأرقام: شراء / بيع. المصدر: أسعار اليمن - yemenrates.com. الأسعار استرشادية وقد تختلف عن الصراف.</div>';
 }
@@ -367,7 +380,7 @@ function drawCalc(){
 [10,100,1000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n+" دولار";c.onclick=function(){if(!R)return;$("usd").value=n;calc("usd")};$("quick").appendChild(c)});
 
 /* source fetch */
-var fetching=false;
+var fetching=false,cbs={},cbn=0;
 function parseLatest(j){
   var out={};
   if(!j||!j.success||!Array.isArray(j.data))return null;
@@ -378,18 +391,41 @@ function parseLatest(j){
   });
   return Object.keys(out).length?out:null;
 }
+function webGet(){
+  return new Promise(function(res,rej){
+    var ctl=window.AbortController?new AbortController():null;
+    var to=setTimeout(function(){if(ctl)ctl.abort();rej(new Error("timeout"))},window.FETCH_TIMEOUT||12000);
+    fetch(window.API_URL||API_URL_DEFAULT,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){clearTimeout(to);res(t)}).catch(function(e){clearTimeout(to);rej(e)});
+  });
+}
+function nativeGet(){
+  return new Promise(function(res,rej){
+    if(!window.NativeNet||!window.NativeNet.get){rej(new Error("no native"));return}
+    var id=++cbn;cbs[id]={res:res,rej:rej};
+    setTimeout(function(){if(cbs[id]){delete cbs[id];rej(new Error("native timeout"))}},(window.FETCH_TIMEOUT||12000)+4000);
+    try{window.NativeNet.get(String(id),window.API_URL||API_URL_DEFAULT)}catch(e){delete cbs[id];rej(e)}
+  });
+}
+window.__nativeCb=function(id,ok,body){var c=cbs[id];if(!c)return;delete cbs[id];if(ok)c.res(body);else c.rej(new Error(body))};
+function toRates(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error("bad JSON")}var d=parseLatest(j);if(!d)throw new Error("no usable rates in reply");return d}
+function ename(e){return String(e&&e.message?e.message:e).slice(0,90)}
 function fetchSource(manualTap){
   if(fetching)return;fetching=true;
   fmsg={t:"جاري التحديث من المصدر...",cls:""};fstat();
-  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},12000);
-  fetch("https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/latest",ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
-    clearTimeout(to);var d=parseLatest(j);if(!d)throw 0;
+  webGet().then(toRates).catch(function(e1){
+    return nativeGet().then(toRates).catch(function(e2){var er=new Error("fail");er.d1=ename(e1);er.d2=ename(e2);throw er})
+  }).then(function(d){
     api={fetchedAt:Date.now(),data:d};ls("v3_api",JSON.stringify(api));fetching=false;fmsg="";
     var g=get(sel);
     if(SRCMAP[sel]&&g.kind==="old")fmsg={t:"تم الجلب الآن، لكن المصدر نفسه لم يحدّث أسعاره منذ "+dstr(g.ts)+".",cls:"warn"};
     else if(manualTap){fmsg={t:"تم التحديث الآن.",cls:"ok"};setTimeout(function(){fmsg="";fstat()},15000)}
     renderAll();
-  }).catch(function(){clearTimeout(to);fetching=false;fmsg={t:"تعذّر الجلب (لا يوجد إنترنت؟). المعروض آخر نسخة محفوظة"+(api&&api.fetchedAt?" ("+ago(api.fetchedAt)+")":"")+".",cls:"warn"};fstat()});
+  }).catch(function(er){
+    fetching=false;var off=(typeof navigator!=="undefined"&&navigator.onLine===false);
+    var keep=api&&api.fetchedAt?"المعروض آخر نسخة محفوظة ("+ago(api.fetchedAt)+").":"المعروض نسخة محفوظة داخل التطبيق من 8 سبتمبر 2026 وهي قديمة.";
+    fmsg=off?{t:"لا يوجد اتصال بالإنترنت. "+keep,cls:"warn",fail:true,off:true,retry:true}:{t:"تعذّر جلب الأسعار من المصدر رغم وجود اتصال. "+keep,cls:"bad",fail:true,retry:true,d:"web: "+(er.d1||"?")+" | app: "+(er.d2||"?")};
+    fstat();
+  });
 }
 function maybeRefresh(){if(!api||!api.fetchedAt||Date.now()-api.fetchedAt>REFRESH_MS)fetchSource(false)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)maybeRefresh()});
@@ -403,8 +439,8 @@ function openEdit(id){
   $("esub").textContent=isNew?"اكتب اسم المنطقة وأسعارها. تُحفظ في جوالك فقط.":"أدخل ما تعرفه من الصراف. سيُحفظ مع وقته ويُعرض على أنه يدوي.";
   $("enamewrap").style.display=isNew?"block":"none";$("ename").value="";
   var g=isNew?{kind:"none"}:get(id);
-  $("e_ub").value=g.kind!=="none"?fmt(g.ub):"";$("e_us").value=g.kind!=="none"&&g.us!==g.ub?fmt(g.us):"";
-  $("e_sb").value=g.kind!=="none"&&g.sb?fmt(g.sb):"";$("e_ss").value=g.kind!=="none"&&g.ss&&g.ss!==g.sb?fmt(g.ss):"";
+  $("e_ub").value=g.kind!=="none"?rf(g.ub):"";$("e_us").value=g.kind!=="none"&&g.us!==g.ub?rf(g.us):"";
+  $("e_sb").value=g.kind!=="none"&&g.sb?rf(g.sb):"";$("e_ss").value=g.kind!=="none"&&g.ss&&g.ss!==g.sb?rf(g.ss):"";
   $("eerr").style.display="none";
   var isCustom=!isNew&&custom.some(function(c){return c.id===id});
   var hasMan=!isNew&&manual[id];
