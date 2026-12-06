@@ -19,6 +19,7 @@ header h1{font-size:38px;background:linear-gradient(90deg,#7DA2FF,#B78AFF);-webk
 main{padding:4px 16px 30px}
 .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .card h2{font-size:18px;margin-bottom:10px;color:#C7D2FF}
+.tip{font-size:12px;color:#C4B5FD;background:#1B1340;border:1px solid #4C3D8F;border-radius:10px;padding:8px 10px;margin-top:10px}
 .hint{color:var(--mut);font-size:12px;margin-bottom:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 input[type=number],input[type=text],input[type=search],select{font-family:inherit;font-size:17px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#0E1430;color:var(--txt);flex:1;min-width:110px}
@@ -34,6 +35,7 @@ select{flex:0 0 auto;font-size:15px}
 .chip.on-purple{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:bold}
 .chip.on-blue{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:bold}
 .chip.on-teal{background:#0D9488;border-color:#0D9488;color:#fff;font-weight:bold}
+.on-orange{background:#EA580C;border-color:#EA580C;color:#fff;font-weight:bold}
 .grouplabel{color:#93A0D9;font-size:13px;font-weight:bold;margin:10px 0 2px}
 .btn{display:block;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:bold;color:#fff;padding:15px;border-radius:16px;margin-top:12px;transition:transform .1s,filter .15s}
 .btn:hover{filter:brightness(1.1)} .btn:active{transform:scale(.99)}
@@ -71,6 +73,7 @@ select{flex:0 0 auto;font-size:15px}
 .stars .off{color:#3A4570}
 .likes{color:#93A0D9;font-size:12px;margin-top:2px}
 .opinion-tag{font-size:11px;color:#7C86B8}
+.chipline{font-size:12px;color:#9FB2E8;margin-top:4px}
 .tags{font-size:12px;font-weight:bold;margin-top:8px}
 .tags.ok{color:#4ADE80}.tags.est{color:#FBBF24}
 .plist{font-size:14px;margin-top:8px;white-space:pre-line;color:#D5DCFF}
@@ -132,7 +135,11 @@ footer{text-align:center;padding:6px 0 30px}
     <div class="chipgrid" id="sortChips"></div>
   </section>
   <section class="card">
-    <h2>③ وش يهمك في الجوال؟ (اختياري)</h2>
+    <h2>③ وش تستخدمه غالباً؟</h2>
+    <div class="hint">اختر استخدامك الأساسي وأنا أرتّب الترشيحات على أساسه. لو ما اخترت، أستخدم أولوياتك تحت.</div>
+    <div class="chips" id="useChips"></div>
+    <div class="tip">💡 ترشيحنا هالأيام (رأي، 6 ديسمبر 2026): للألعاب POCO X7 Pro، للكاميرا Google Pixel 9a، للبطارية Realme C75، وللاستخدام اليومي المتوازن Redmi Note 14 Pro.</div>
+    <div class="hint" style="margin-top:14px">وش يهمك في الجوال؟ (اختياري، اضغط على ما يهمك):</div>
     <div class="hint">اضغط على ما يهمك. لو ما اخترت شيء أرتّب لك بتوازن.</div>
     <div class="chipgrid" id="impChips"></div>
     <div class="grouplabel">وش ما يهمك؟ (ما يدخل في الحساب)</div>
@@ -152,13 +159,14 @@ const LIST_URL="phones.json";
 const CRIT=["الأداء والألعاب","البطارية","الكاميرا","الشاشة","برودة الجوال","قيمة مقابل سعر"];
 const BR=["سامسونج","شاومي (Redmi/POCO)","هونر","ريلمي","إنفينكس/تكنو","آبل","جوجل","وان بلس","أوبو/فيفو","موتورولا","هواوي/سوني/نوكيا","ناثينج (Nothing)","أخرى"];
 const YEARS=[["الكل",0],["2025-2026",2025],["2024",2024],["2023",2023],["2021-2022",2021]];
+const USES=[["⚖️ متوازن",[1,1,1,1,1,1]],["🎮 ألعاب",[3,2,1,2,2,1]],["📷 تصوير",[1,1,3,2,1,1]],["🔋 بطارية",[1,3,1,1,1,1]],["📱 استخدام يومي",[1,1,1,1,2,3]]];
 const SORTS=[["الأنسب لك",0],["الأرخص أولاً",1],["الأحدث أولاً",2]];
 const EMBEDDED={};
 let IMGS={};let phones=[];let liveYer=-1;let listUpdated="";
 let imp=[0,0,0,0,0,0],skip=[0,0,0,0,0,0];
 let brSel=new Array(BR.length).fill(false);
 let f5g=false,fnfc=false,fver=false;
-let sortMode=0,yearMin=0,search="";
+let sortMode=0,yearMin=0,search="",useCase=-1;
 function brandOf(n){n=n.toLowerCase();
  if(n.includes("samsung"))return 0;
  if(n.includes("redmi")||n.includes("poco")||n.includes("xiaomi"))return 1;
@@ -186,7 +194,7 @@ function validateList(o){try{
    pros:String(p.pros||""),cons:String(p.cons||""),note:String(p.note||""),
    spec:String(p.spec||"")||"تفاصيل المواصفات|غير متوفرة",
    stars:Math.max(1,Math.min(5,Number(p.stars)||3)),verdict:String(p.verdict||"خيار مقبول"),
-   likes:Math.max(0,Math.min(100,Number(p.likes)||50)),img:String(p.img||""),credit:String(p.credit||""),creditUrl:String(p.creditUrl||"")});
+   likes:Math.max(0,Math.min(100,Number(p.likes)||50)),img:String(p.img||""),credit:String(p.credit||""),creditUrl:String(p.creditUrl||""),chip:String(p.chip||""),cam:String(p.cam||"")});
  }
  return{list:out,ver:"الإصدار "+(o.version||"?")+" ("+(o.updated||"")+")",updated:String(o.updated||"")};
 }catch(e){return null;}}
@@ -238,6 +246,7 @@ function buildChips(){
  mk(BR,brSel,"on-purple","brandChips",i=>{brSel[i]=!brSel[i];});
  mk(["5G لازم","NFC لازم","المتحقق منها فقط"],[f5g,fnfc,fver],"on-blue","optChips",i=>{
   if(i===0)f5g=!f5g;else if(i===1)fnfc=!fnfc;else fver=!fver;});
+ mk(USES.map(s=>s[0]),USES.map((u,i)=>useCase===i),"on-orange","useChips",i=>{useCase=(useCase===i?-1:i);});
  mk(SORTS.map(s=>s[0]),SORTS.map(s=>sortMode===s[1]),"on-teal","sortChips",i=>{sortMode=SORTS[i][1];});
  mk(YEARS.map(s=>s[0]),YEARS.map(s=>yearMin===s[1]),"on-teal","yearChips",i=>{yearMin=YEARS[i][1];});
 }
@@ -283,10 +292,10 @@ function run(easy){
   (yearMin===0||p.year>=yearMin)&&
   (!anyBr||brSel[brandOf(p.name)])&&
   (!f5g||p.g5)&&(!fnfc||p.nfc)&&(!fver||p.verified));
- const w=[];for(let i=0;i<6;i++)w[i]=easy?(i===5?3:1):(skip[i]?0:(imp[i]?3:1));
+ let w;if(useCase>=0)w=USES[useCase][1].slice();else{w=[];for(let i=0;i<6;i++)w[i]=easy?(i===5?3:1):(skip[i]?0:(imp[i]?3:1));}
  const R=document.getElementById("results");R.style.display="block";
  let html='<button class="btn btn-grey" id="backBtn">⬅ تغيير الميزانية أو الاختيارات</button>';
- html+='<div class="summary">'+(budUsd===Infinity?"نتائج البحث":"ميزانيتك ≈ "+Math.round(budUsd)+" دولار")+"  |  "+(easy?"وضع قيمة مقابل سعر":"ترشيحات حسب أولوياتك")+"</div>";
+ html+='<div class="summary">'+(budUsd===Infinity?"نتائج البحث":"ميزانيتك ≈ "+Math.round(budUsd)+" دولار")+"  |  "+(useCase>=0?"حسب استخدامك: "+USES[useCase][0]:(easy?"وضع قيمة مقابل سعر":"ترشيحات حسب أولوياتك"))+"</div>";
  if(listUpdated)html+='<div class="pricedate">الأسعار تقريبية بتاريخ تحديث القائمة ('+listUpdated+')، وليست أسعاراً لحظية</div>';
  if(ok.length===0){
   let cheap=phones[0];for(const p of phones)if(p.usd<cheap.usd)cheap=p;
@@ -311,12 +320,15 @@ function run(easy){
   html+="</div></div>";
   const tags=(p.g5?"5G":"4G")+(p.nfc?"  •  NFC":"");
   html+='<div class="tags '+(p.verified?"ok":"est")+'">'+tags+(p.verified?"  •  مواصفات متحقق منها":"  •  تقديري غير متحقق")+"</div>";
+  if(p.chip)html+='<div class="chipline">🧠 '+esc(p.chip)+(p.cam?'  •  📷 '+esc(p.cam):"")+(p.verified?"":" (تقديري)")+"</div>";
   if(easy){
    html+='<div class="plist strong">💪 مميزات قوية\n'+esc(bullets(p.strong))+"</div>";
    html+='<div class="plist nice">🙂 مميزات لطيفة\n'+esc(bullets(p.nice))+"</div>";
    if(p.light)html+='<div class="plist light">🪶 ميزة خفيفة\n'+esc(bullets(p.light))+"</div>";}
   html+='<div class="details" id="det'+i+'">';
   html+="<h3>📋 المواصفات</h3>";
+  if(p.chip)html+='<div class="specrow"><span class="k">المعالج</span><span>'+esc(p.chip)+(p.verified?"":" (تقديري)")+"</span></div>";
+  if(p.cam)html+='<div class="specrow"><span class="k">الكاميرا الرئيسية</span><span>'+esc(p.cam)+(p.verified?"":" (تقديري)")+"</span></div>";
   for(const line of p.spec.split("\n")){const kv=line.split("|");
    html+='<div class="specrow"><span class="k">'+esc(kv[0])+"</span><span>"+esc(kv.length>1?kv.slice(1).join("|"):"")+"</span></div>";}
   html+="<h3>📊 الدرجات (رأي تقديري)</h3>";
