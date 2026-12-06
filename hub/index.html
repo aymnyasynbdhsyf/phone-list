@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<title>ركن أيمن</title>
+<style>
+:root{--bg:#0B1020;--card:#141B34;--card2:#1A2342;--line:#26305A;--txt:#EDF0FF;--mut:#8B94C4;--acc:#5B7CFF;--acc2:#8A5BFF;--grn:#22C55E;--amb:#F59E0B;--red:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#1B2B66 0%,var(--bg) 55%),var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
+.app{max-width:760px;margin:0 auto;min-height:100%;padding-bottom:96px}
+header{padding:22px 18px 10px;display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;flex:none;filter:drop-shadow(0 6px 14px rgba(91,124,255,.45))}
+header h1{font-size:24px;line-height:1.2;background:linear-gradient(90deg,#7DA2FF,#C09BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mut);font-size:12.5px}
+section{display:none;padding:8px 16px 20px;animation:fade .25s}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.card h2{font-size:17px;margin-bottom:4px}
+.hint{color:var(--mut);font-size:12.5px}
+.cur{display:flex;align-items:center;gap:10px;background:#0E1430;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:10px}
+.cur:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,124,255,.22)}
+.cur .flag{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;color:#fff;flex:none}
+.cur .nm{min-width:74px;font-size:13px;font-weight:bold}
+.cur .nm small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
+.cur input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--txt);font-size:24px;font-weight:bold;text-align:left;direction:ltr;font-family:inherit}
+.btn,.chip{border:1px solid var(--line);background:#1B2550;color:#C9D3FF;border-radius:14px;padding:9px 14px;font-size:13px;font-weight:bold;font-family:inherit;cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;color:#fff}
+.btn:active,.chip:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rate{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rate input{width:110px;background:#0E1430;border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--txt);font-size:16px;font-weight:bold;direction:ltr;text-align:center;font-family:inherit}
+.status{font-size:12px;margin-top:10px;font-weight:bold}
+.ok{color:#34D399}.warn{color:var(--amb)}
+.pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{background:#0E1430;border:1px dashed #3A4780;border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pick.has{border-style:solid;border-color:var(--acc)}
+.pick .plus{font-size:30px;color:var(--acc)}
+.pick .pn{font-size:13px;font-weight:bold}
+.pick img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#0E1430}
+.pick .ph{width:64px;height:64px;border-radius:14px;background:#1B2550;display:flex;align-items:center;justify-content:center;font-size:30px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px}
+td.k{color:var(--mut);font-size:12px;width:26%;text-align:center}
+td.v{background:#0E1430;padding:8px 6px;font-size:13px;text-align:center;border-radius:12px;font-weight:bold}
+td.v.win{background:rgba(34,197,94,.16);color:#7CF0A8;box-shadow:inset 0 0 0 1px rgba(34,197,94,.5)}
+td.v small{display:block;color:var(--mut);font-weight:normal;font-size:11px}
+.bar{height:7px;background:#1E2854;border-radius:5px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:5px}
+.win .bar i{background:linear-gradient(90deg,#16A34A,#4ADE80)}
+.sum{font-size:15px;font-weight:bold;text-align:center;padding:6px 0}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:rgba(245,158,11,.15);color:var(--amb);font-weight:bold}
+.tag.g{background:rgba(34,197,94,.15);color:#4ADE80}
+.guide{padding:0;overflow:hidden}
+.guide summary{list-style:none;cursor:pointer;padding:16px;display:flex;align-items:center;gap:12px;font-weight:bold;font-size:15px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary .ic{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex:none}
+.guide summary::after{content:"‹";margin-inline-start:auto;font-size:22px;color:var(--mut);transition:.2s}
+.guide[open] summary::after{transform:rotate(-90deg)}
+.guide .body{padding:0 16px 16px}
+.guide .body h3{font-size:14px;color:#9FB2FF;margin:12px 0 4px}
+.guide .body p,.guide .body li{font-size:13.5px;color:#D5DBFF}
+.guide .body ul{padding-inline-start:20px}
+.guide .body li{margin:4px 0}
+.note{color:var(--mut);font-size:11.5px;margin:10px 0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(16,22,48,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav .in{max-width:760px;margin:0 auto;display:flex;gap:6px}
+nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:7px 2px;border-radius:16px;font-family:inherit;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button .e{display:flex}
+nav button.on{background:linear-gradient(180deg,rgba(91,124,255,.28),rgba(138,91,255,.18));color:#fff}
+.credit{text-align:center;color:#7C86B8;font-size:11.5px;padding:6px 16px 16px}
+.credit b{color:#B9C4FF}
+#modal{position:fixed;inset:0;background:rgba(5,8,20,.85);z-index:50;display:none;flex-direction:column}
+#modal.on{display:flex}
+#modal .box{margin:auto;width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;padding:16px;background:var(--bg)}
+#modal input{width:100%;background:#0E1430;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;color:var(--txt);font-size:16px;font-family:inherit;outline:0}
+#plist{flex:1;overflow:auto;margin-top:10px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.it:active{background:#1B2550}
+.it small{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<svg class="logo" viewBox="0 0 100 100" aria-label="Ayman"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D8CFF"/><stop offset="1" stop-color="#9B5BFF"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#g)"/><path d="M50 22 L74 78 H62 L57 65 H43 L38 78 H26 Z M50 40 L46 55 H54 Z" fill="#fff" fill-rule="evenodd"/></svg>
+<div><h1>ركن أيمن</h1><p>عملات • مقارنة جوالات • أدلة</p></div>
+</header>
+
+<!-- 1 العملات -->
+<section id="s-cur" class="on">
+<div class="card">
+<h2>حاسبة العملات (سعر عدن)</h2>
+<div class="hint">اكتب في أي خانة وتتحدث الباقي مباشرة.</div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#C0392B,#7E1F14)">ر.ي</span><div class="nm">ريال يمني<small>YER</small></div><input id="yer" inputmode="decimal" placeholder="0"></div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#16A34A,#0B6B31)">ر.س</span><div class="nm">ريال سعودي<small>SAR</small></div><input id="sar" inputmode="decimal" placeholder="0"></div>
+<div class="cur"><span class="flag" style="background:linear-gradient(135deg,#5B7CFF,#8A5BFF)">$</span><div class="nm">دولار<small>USD</small></div><input id="usd" inputmode="decimal" placeholder="0"></div>
+<div class="chips" id="quick"></div>
+</div>
+<div class="card">
+<h2>سعر الصرف</h2>
+<div class="rate"><span class="hint">1 دولار =</span><input id="rate" inputmode="decimal"><span class="hint">ريال يمني</span><button class="btn pri" id="refresh" style="margin-inline-start:auto">تحديث</button></div>
+<div class="status" id="rstat"></div>
+<div class="hint" style="margin-top:6px" id="sarline"></div>
+<div class="note">السعر يتغير حسب الصراف والمنطقة. عدّل الرقم يدوياً إذا سعر السوق عندك مختلف. الريال السعودي محسوب من الدولار على ربط 3.75 (وليس سعراً مستقلاً).</div>
+</div>
+</section>
+
+<!-- 2 المقارنة -->
+<section id="s-cmp">
+<div class="card">
+<h2>قارن جوالين</h2>
+<div class="hint" style="margin-bottom:10px">اضغط على كل خانة واختر جوال.</div>
+<div class="pickrow"><div class="pick" id="pa"></div><div class="pick" id="pb"></div></div>
+</div>
+<div id="cmpout"></div>
+</section>
+
+<!-- 4 الأدلة -->
+<section id="s-gd">
+<div class="card" style="padding:12px 16px"><h2>أدلة بالعربي</h2><div class="hint">نصائح عامة مختصرة. اضغط على الدليل لتفتحه.</div></div>
+<div id="guides"></div>
+</section>
+
+<div class="credit">تم تعديل هذا التطبيق بواسطة <b>الهكر أيمن / المبرمج أيمن</b><br>بدون إعلانات • الأسعار تقريبية وتقييمات الجوالات رأي وليست اختبارات</div>
+</div>
+
+<nav><div class="in">
+<button data-t="cur" class="on"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.100 2-2.500 2c-1 0-1.900-.4-2.500-1.200M12 6v2M12 16v2"/></svg></span>العملات</button>
+<button data-t="cmp"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="8" height="14" rx="2"/><rect x="13.500" y="5" width="8" height="14" rx="2"/><path d="M5.500 16h2M16.500 16h2"/></svg></span>المقارنة</button>
+<button data-t="gd"><span class="e"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v16H6.500A2.500 2.500 0 0 0 4 21.500z"/><path d="M4 19V5.500M9 8h7M9 12h5"/></svg></span>الأدلة</button>
+</div></nav>
+
+<div id="modal"><div class="box"><input id="q" placeholder="ابحث عن جوال..." autocomplete="off"><div id="plist"></div><button class="btn" id="mclose" style="margin-top:10px">إغلاق</button></div></div>
+
+<script src="data.js" onerror="void 0"></script>
+<script src="imgs.js" onerror="void 0"></script>
+<script>
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* tabs */
+function go(t){
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==="s-"+t)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+
+/* ===== 1 currency ===== */
+var SAR_PEG=3.75, FALLBACK=1550;
+var RATE=FALLBACK, last="usd";
+function num(s){s=String(s||"").replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[٬,\s]/g,"").replace("٫",".");var n=parseFloat(s);return isFinite(n)&&n>=0?n:NaN}
+function fmt(n){if(!isFinite(n))return"";var a=Math.abs(n);var d=a>=100?0:a>=1?2:4;return Number(n.toFixed(d)).toString()}
+function calc(from){
+  last=from;var v=num($(from).value);
+  if(isNaN(v)){["yer","sar","usd"].forEach(function(k){if(k!==from)$(k).value=""});return}
+  var usd=from==="usd"?v:from==="sar"?v/SAR_PEG:v/RATE;
+  if(from!=="usd")$("usd").value=fmt(usd);
+  if(from!=="sar")$("sar").value=fmt(usd*SAR_PEG);
+  if(from!=="yer")$("yer").value=fmt(usd*RATE);
+}
+["yer","sar","usd"].forEach(function(k){$(k).addEventListener("input",function(){calc(k)})});
+function sarLine(){$("sarline").textContent="1 ريال سعودي ≈ "+fmt(RATE/SAR_PEG)+" ريال يمني"}
+$("rate").addEventListener("input",function(){var r=num($("rate").value);if(r>0){RATE=r;ls("rate",String(r));ls("rate_src","manual");ls("rate_ts",String(Date.now()));$("rstat").className="status warn";$("rstat").textContent="سعر أدخلته يدوياً";sarLine();calc(last)}});
+function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<2)return"الآن";if(m<60)return"قبل "+m+" دقيقة";var h=Math.round(m/60);if(h<48)return"قبل "+h+" ساعة";return"قبل "+Math.round(h/24)+" يوم"}
+function showStored(prefix){
+  var src=ls("rate_src"),ts=+ls("rate_ts");
+  if(src==="live"){$("rstat").className="status warn";$("rstat").textContent=prefix+"آخر سعر حي محفوظ (عدن، yemenrates.com) "+ago(ts)}
+  else if(src==="manual"){$("rstat").className="status warn";$("rstat").textContent=prefix+"سعر أدخلته يدوياً "+ago(ts)}
+  else{$("rstat").className="status warn";$("rstat").textContent=prefix+"سعر تقريبي مخزّن ("+FALLBACK+") قد يكون قديماً"}
+}
+function fetchRate(){
+  $("rstat").className="status";$("rstat").textContent="جاري جلب السعر الحي لعدن...";
+  var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){ctl&&ctl.abort()},9000);
+  fetch("https://cygrlhmnmckoefefnsjc.supabase.co/functions/v1/public-api/convert?from=USD&to=YER&amount=1&city=aden",ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){
+    clearTimeout(to);var r=j&&j.success&&j.data&&Number(j.data.rate);
+    if(!(r>0))throw 0;
+    RATE=r;$("rate").value=fmt(r);ls("rate",String(r));ls("rate_src","live");ls("rate_ts",String(Date.now()));
+    $("rstat").className="status ok";$("rstat").textContent="سعر حي لعدن من yemenrates.com • "+new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+    sarLine();calc(last);
+  }).catch(function(){clearTimeout(to);showStored("تعذّر التحديث (لا يوجد إنترنت؟). ")});
+}
+$("refresh").onclick=fetchRate;
+[10000,50000,100000,500000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n.toLocaleString("en")+" ريال يمني";c.onclick=function(){$("yer").value=n;calc("yer")};$("quick").appendChild(c)});
+[10,100,1000].forEach(function(n){var c=document.createElement("button");c.className="chip";c.textContent=n+" دولار";c.onclick=function(){$("usd").value=n;calc("usd")};$("quick").appendChild(c)});
+(function(){var r=parseFloat(ls("rate"));if(r>0)RATE=r;$("rate").value=fmt(RATE);$("usd").value="1";sarLine();calc("usd");showStored("")})();
+
+/* ===== 2 compare ===== */
+var CRIT=["الأداء والألعاب","البطارية","الكاميرا","الشاشة","برودة الجوال","قيمة مقابل سعر"];
+var PH=[],IM={},SEL={a:-1,b:-1},slot="a";
+function clean(n){return String(n).replace(/\s*\(تقديري\)\s*/g," ").replace(/\s+/g," ").trim()}
+function prep(arr){
+  var out=[];
+  (arr||[]).forEach(function(p){
+    if(!p||typeof p.name!=="string"||!(p.usd>0)||!Array.isArray(p.scores)||p.scores.length!==6)return;
+    out.push(p);
+  });
+  return out;
+}
+function setPhones(j){var a=prep(j&&j.phones);if(a.length<2)return false;PH=a;
+  var sa=ls("cmp_a"),sb=ls("cmp_b");
+  SEL.a=idx(sa);SEL.b=idx(sb);drawPick();drawCmp();return true}
+function idx(name){if(!name)return-1;for(var i=0;i<PH.length;i++)if(clean(PH[i].name)===name)return i;return-1}
+function loadData(){
+  if(window.PHONES_DATA)setPhones(window.PHONES_DATA);
+  if(window.IMGS_DATA){IM=window.IMGS_DATA;drawPick();drawCmp()}
+  var base=window.PHONES_BASE||"../";
+  fetch(base+"phones.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(setPhones).catch(function(){});
+  fetch(base+"images.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)if(typeof j[k]==="string"&&j[k].indexOf("data:image/jpeg;base64,")===0)IM[k]=j[k];drawPick();drawCmp()}).catch(function(){});
+}
+function art(p){
+  if(p&&p.img&&IM[p.img])return'<img src="'+IM[p.img]+'" alt="">';
+  return'<div class="ph"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#7C8CE0" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></svg></div>';
+}
+function drawPick(){
+  ["a","b"].forEach(function(s){
+    var el=$("p"+s),i=SEL[s];
+    if(i<0||!PH[i]){el.className="pick";el.innerHTML='<div class="plus">+</div><div class="pn">اختر الجوال '+(s==="a"?"الأول":"الثاني")+'</div>'}
+    else{var p=PH[i];el.className="pick has";el.innerHTML=art(p)+'<div class="pn">'+esc(clean(p.name))+'</div><span class="hint">تغيير</span>'}
+  });
+}
+$("pa").onclick=function(){openPick("a")};$("pb").onclick=function(){openPick("b")};
+function openPick(s){
+  if(!PH.length){alert("جاري تحميل القائمة...");return}
+  slot=s;$("q").value="";drawList("");$("modal").classList.add("on");setTimeout(function(){$("q").focus()},50)
+}
+function drawList(q){
+  q=q.trim().toLowerCase();var h="",n=0;
+  for(var i=0;i<PH.length&&n<80;i++){var nm=clean(PH[i].name);if(q&&nm.toLowerCase().indexOf(q)<0)continue;n++;
+    h+='<div class="it" data-i="'+i+'"><span>'+esc(nm)+'</span><small>~$'+PH[i].usd+'</small></div>'}
+  $("plist").innerHTML=h||'<div class="hint" style="padding:20px;text-align:center">ما لقيت جوال بهذا الاسم</div>';
+}
+$("q").addEventListener("input",function(){drawList($("q").value)});
+$("plist").onclick=function(e){var t=e.target.closest(".it");if(!t)return;var i=+t.dataset.i;SEL[slot]=i;ls("cmp_"+slot,clean(PH[i].name));$("modal").classList.remove("on");drawPick();drawCmp()};
+$("mclose").onclick=function(){$("modal").classList.remove("on")};
+function big(n){return Math.round(n).toLocaleString("en")}
+function stars(n){n=Math.max(0,Math.min(5,Math.round(n)||0));return"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function drawCmp(){
+  var out=$("cmpout");
+  if(SEL.a<0||SEL.b<0||!PH[SEL.a]||!PH[SEL.b]){out.innerHTML="";return}
+  var A=PH[SEL.a],B=PH[SEL.b];
+  if(SEL.a===SEL.b){out.innerHTML='<div class="card hint">اخترت نفس الجوال مرتين. اختر جوالاً مختلفاً للمقارنة.</div>';return}
+  var wa=0,wb=0,rows="";
+  function cls(x,y,hi){if(x==null||y==null||x===y)return["",""];var a=hi?x>y:x<y;if(a)wa++;else wb++;return a?["win",""]:["","win"]}
+  function row(k,va,vb,c,extraA,extraB){rows+='<tr><td class="v '+c[0]+'">'+va+(extraA||"")+'</td><td class="k">'+k+'</td><td class="v '+c[1]+'">'+vb+(extraB||"")+'</td></tr>'}
+  function est(p){return p.verified?"":' <span class="tag">تقديري</span>'}
+  var c=cls(A.usd,B.usd,false);
+  row("السعر التقريبي","$"+A.usd+"<small>"+big(A.usd*RATE)+" ر.ي</small>","$"+B.usd+"<small>"+big(B.usd*RATE)+" ر.ي</small>",c);
+  c=cls(+A.year||null,+B.year||null,true);
+  row("سنة الإصدار",A.year||"؟",B.year||"؟",c);
+  row("المعالج",esc(clean(A.chip||"؟"))+est(A),esc(clean(B.chip||"؟"))+est(B),["",""]);
+  row("الكاميرا",esc(clean(A.cam||"؟"))+est(A),esc(clean(B.cam||"؟"))+est(B),["",""]);
+  row("5G",A.g5?"نعم":"لا",B.g5?"نعم":"لا",cls(A.g5?1:0,B.g5?1:0,true));
+  row("NFC",A.nfc?"نعم":"لا",B.nfc?"نعم":"لا",["",""]);
+  CRIT.forEach(function(k,i){var x=+A.scores[i],y=+B.scores[i];var c=cls(x,y,true);
+    row(k,x+"/10"+'<div class="bar"><i style="width:'+x*10+'%"></i></div>',y+"/10"+'<div class="bar"><i style="width:'+y*10+'%"></i></div>',c)});
+  c=cls(+A.stars||null,+B.stars||null,true);
+  row("التقييم العام",'<span style="color:#FBBF24">'+stars(A.stars)+'</span>','<span style="color:#FBBF24">'+stars(B.stars)+'</span>',c);
+  row("الخلاصة (رأي)",esc(A.verdict||"؟"),esc(B.verdict||"؟"),["",""]);
+  var sum=wa===wb?"متعادلان في النقاط":"الأقوى في عدد النقاط: "+esc(clean(wa>wb?A.name:B.name))+" ("+Math.max(wa,wb)+" مقابل "+Math.min(wa,wb)+")";
+  var h='<div class="card"><div class="sum">'+sum+'</div><table>'+rows+'</table>';
+  [A,B].forEach(function(p){
+    var parts=[];
+    if(p.pros)parts.push("+ "+esc(p.pros.split("|").join("، ")));
+    if(p.cons)parts.push("− "+esc(p.cons.split("|").join("، ")));
+    if(parts.length)h+='<div class="hint" style="margin-top:8px"><b style="color:#C9D3FF">'+esc(clean(p.name))+':</b> '+parts.join("<br>")+'</div>';
+    if(p.img&&IM[p.img]&&p.credit)h+='<div class="note">📷 '+esc(p.credit)+'</div>';
+  });
+  h+='<div class="note">الأسعار تقريبية بالدولار وتتغير حسب السوق والتاريخ. الدرجات والخلاصة رأي مبني على مراجعات عامة وليست اختبارات مخبرية. أي معلومة عليها "تقديري" لم يتم التحقق منها من المصدر الرسمي، فراجع المواصفات قبل الشراء. التحويل للريال اليمني بسعر الصرف في تبويب العملات.</div></div>';
+  out.innerHTML=h;
+}
+
+/* ===== 4 guides ===== */
+var G=[
+{ic:"📱",t:"كيف تختار جوال",b:
+ '<h3>1) حدّد ميزانيتك أولاً</h3><p>اكتب أعلى مبلغ تدفعه، ثم قارن الجوالات داخل هذا المبلغ فقط. لا تنجرّ لجوال أغلى بكثير بسبب العرض.</p>'+
+ '<h3>2) المعالج</h3><ul><li>للألعاب الثقيلة: معالج قوي من فئة Snapdragon 7 / 8 أو Dimensity 7000 / 8000 وما فوق.</li><li>للاستخدام العادي (واتساب، يوتيوب، تصفح): المعالجات المتوسطة تكفي.</li><li>اسم المعالج أهم من عدد الأنوية أو الجيجاهرتز.</li></ul>'+
+ '<h3>3) الرام والتخزين</h3><ul><li>رام 6 إلى 8 جيجا مناسبة لمعظم الناس اليوم.</li><li>التخزين: 128 جيجا كحد أدنى، ويفضّل أن يكون من نوع UFS لأنه أسرع من eMMC.</li><li>تأكد هل فيه خانة ذاكرة خارجية أم لا.</li></ul>'+
+ '<h3>4) البطارية والشحن</h3><p>بطارية 5000 مللي أمبير أو أكثر تعطي يوماً كاملاً غالباً. الشحن السريع (33 واط أو أكثر) يوفر وقتاً كثيراً. تأكد أن الشاحن داخل العلبة.</p>'+
+ '<h3>5) الشاشة</h3><p>AMOLED ألوانها أجمل من LCD. معدل التحديث 90 أو 120 هرتز يجعل الحركة أنعم. الحماية بالزجاج (Gorilla أو ما يماثله) مفيدة.</p>'+
+ '<h3>6) الكاميرا</h3><p>عدد الميغابكسل لا يحدد الجودة. حجم الحساس والمعالجة والتثبيت (OIS) أهم. شاهد صوراً حقيقية ومراجعات قبل الحكم.</p>'+
+ '<h3>7) التحديثات والدعم</h3><p>اسأل كم سنة تحديثات أندرويد وتحديثات الأمان. الشركات الكبيرة غالباً أطول دعماً.</p>'+
+ '<h3>8) الشبكة</h3><p>إذا تحتاج 5G تأكد أن الجوال يدعمها وأن الخدمة متوفرة عندك فعلاً. تأكد أيضاً من دعم شريحتين (SIM) إذا تحتاجها.</p>'+
+ '<h3>9) قبل الدفع</h3><ul><li>اطلب ضمان مكتوب أو واضح.</li><li>تأكد أن النسخة (الرام والتخزين واللون) هي نفسها التي طلبتها.</li><li>اشتر من محل معروف ومن أكثر من سعر للمقارنة.</li></ul>'},
+{ic:"🔐",t:"كيف تحمي حسابك",b:
+ '<h3>1) كلمة سر قوية ومختلفة لكل حساب</h3><p>طويلة (12 حرفاً أو أكثر) ولا تتكرر بين حسابين. إذا تسرّبت كلمة سر في موقع واحد، ما تنكشف باقي حساباتك.</p>'+
+ '<h3>2) مدير كلمات السر</h3><p>استخدم مدير كلمات سر موثوق (مثل المدمج في جوجل أو تطبيق معروف) بدل ما تحفظها في الملاحظات أو تعيد استخدامها.</p>'+
+ '<h3>3) فعّل التحقق بخطوتين</h3><p>فعّله على جوجل، واتساب، فيسبوك، تيليجرام، وإنستجرام. الأفضل تطبيق مصادقة أو مفتاح أمان، والرسائل النصية أضعف منهما لكنها أفضل من لا شيء.</p>'+
+ '<h3>4) لا تعطي أي أحد رمز التحقق</h3><p>أي شخص يطلب منك رمزاً وصلك على جوالك فهو يحاول سرقة حسابك، حتى لو كان صديقاً (قد يكون حسابه مسروقاً). اتصل به بطريقة أخرى وتأكد.</p>'+
+ '<h3>5) احذر الروابط والرسائل المزيفة</h3><ul><li>لا تدخل بياناتك من رابط وصلك برسالة أو "جائزة" أو "حسابك موقوف".</li><li>افتح الموقع أو التطبيق الرسمي بنفسك.</li><li>انتبه للأخطاء الصغيرة في اسم الموقع.</li></ul>'+
+ '<h3>6) احفظ رموز الاسترجاع</h3><p>احفظ رموز الاسترجاع (Backup codes) وبريد/رقم الاسترجاع في مكان آمن بعيداً عن الجوال.</p>'+
+ '<h3>7) راجع الأجهزة المتصلة</h3><p>من إعدادات الحساب (واتساب: الأجهزة المرتبطة، جوجل: أمان الحساب) تأكد أنه ما في جهاز غريب وسجّل خروجه.</p>'+
+ '<h3>8) حدّث الجوال والتطبيقات</h3><p>التحديثات تسد ثغرات. نزّل التطبيقات من المتاجر الرسمية قدر الإمكان وانتبه لصلاحيات التطبيق.</p>'+
+ '<h3>9) واي فاي عام</h3><p>تجنب إدخال كلمات السر أو البيانات البنكية على شبكة عامة غير مؤمّنة.</p>'+
+ '<h3>إذا انسرق حسابك</h3><p>غيّر كلمة السر فوراً من جهاز موثوق، سجّل خروج كل الأجهزة، فعّل التحقق بخطوتين، وأخبر أصدقاءك أن لا يردوا على رسائل منه.</p>'},
+{ic:"🔎",t:"قبل شراء جوال مستعمل",b:
+ '<h3>1) افحص الجسم والشاشة</h3><p>شاشة بدون خطوط أو بقع، ولمس سليم في كل الأطراف. افحص الأزرار والمنافذ والسماعات والميكروفون.</p>'+
+ '<h3>2) تأكد من الـ IMEI</h3><p>اطلب الاتصال بـ *#06# وقارن الرقم بالرقم المكتوب على العلبة وفي إعدادات الجوال. تأكد أن الجوال غير مسجّل كمسروق قدر الإمكان.</p>'+
+ '<h3>3) افحص حساب الشركة والقفل</h3><p>تأكد أنه ما عليه حساب جوجل أو سامسونج أو آيكلاود للمالك القديم (قفل التفعيل). قم بإعادة ضبط المصنع أمامك.</p>'+
+ '<h3>4) البطارية</h3><p>شغّل شيئاً ثقيلاً لدقائق وشاهد هل تنزل بسرعة أو تسخن. في آيفون راجع صحة البطارية من الإعدادات.</p>'+
+ '<h3>5) جرّب الكاميرات والشحن</h3><p>افتح كل الكاميرات (أمامية وخلفية)، وجرّب الشحن والسماعة والبصمة والواي فاي والبلوتوث.</p>'+
+ '<h3>6) تأكد أن القطع أصلية</h3><p>بعض الجوالات المصلّحة تحمل شاشة أو بطارية غير أصلية. اسأل صراحة هل تم فتحه أو إصلاحه.</p>'+
+ '<h3>7) السعر والوثيقة</h3><p>قارن السعر بسعر الجديد وبأمثاله المستعملة. اطلب فاتورة أو إثبات شراء، وإذا السعر أرخص من الطبيعي بكثير فاشك.</p>'},
+{ic:"🔋",t:"نصائح لإطالة عمر بطارية الجوال",b:
+ '<h3>الاستخدام اليومي</h3><ul><li>خفّض سطوع الشاشة أو اجعله تلقائياً، واختر مهلة إطفاء قصيرة.</li><li>أغلق الواي فاي والبلوتوث والموقع إذا ما تحتاجها.</li><li>راجع في إعدادات البطارية أي تطبيق يستهلك أكثر، وقيّد ما لا تحتاجه في الخلفية.</li></ul>'+
+ '<h3>الشحن</h3><ul><li>استخدم الشاحن والكابل الأصلي أو من شركة موثوقة.</li><li>تجنب الحرارة العالية أثناء الشحن، وأخرج الجوال من الغطاء إذا سخن.</li><li>غالباً أفضل لعمر البطارية ألا تتركها تصل إلى صفر كثيراً، ولا تبقيها 100% لساعات طويلة.</li></ul>'+
+ '<h3>الحرارة</h3><p>الحرارة العالية أكبر عدو للبطارية. لا تترك الجوال في السيارة تحت الشمس.</p>'+
+ '<p class="note">ملاحظة: الأرقام والنصائح عامة وقد تختلف حسب الشركة والموديل.</p>'}
+];
+(function(){var h="";G.forEach(function(g,i){h+='<details class="card guide"><summary><span class="ic">'+(i+1)+'</span>'+g.t+'</summary><div class="body">'+g.b+'</div></details>'});
+ $("guides").innerHTML=h;
+ var gd=document.querySelectorAll("details.guide");gd.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)gd.forEach(function(o){if(o!==d)o.open=false})})})})();
+
+/* start */
+loadData();fetchRate();
+(function(){var h=(location.hash||"").slice(1);if(h==="cmp"||h==="gd"||h==="cur")go(h)})();
+</script>
+</body>
+</html>
